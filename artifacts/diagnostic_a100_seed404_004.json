@@ -1,0 +1,78 @@
+[
+  {
+    "learning_rate": 0.001,
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "name": "standard_softmax_4h",
+      "nearest_design": "Vaswani et al. Transformer Q/K/V/output projections",
+      "rationale": "Posthoc conventional softmax control; fixed parameter cap"
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9833968,
+    "width": 444,
+    "score": 0.761791139322103,
+    "metrics": {
+      "lm_loss": 2.5944171845912933,
+      "lm_accuracy": 0.251708984375,
+      "recall_loss": 2.8094288408756256,
+      "recall_accuracy": 0.0546875,
+      "copy_loss": 1.8018574118614197,
+      "copy_accuracy": 0.4912109375,
+      "count_loss": 2.5400392413139343,
+      "count_accuracy": 0.13525390625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 46.65119021700002,
+    "train_tokens": 4915200,
+    "device": "NVIDIA A100-SXM4-40GB"
+  }
+]

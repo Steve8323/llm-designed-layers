@@ -1,0 +1,10 @@
+{
+  "time": 1794769927.929261,
+  "app_id": "ap-J8HXqT3iMN2kImcQpcBrKi",
+  "function_id": "fu-00AI8jnRGrbMpiQP4oOBnp",
+  "stats": {
+    "backlog": 3,
+    "num_total_tasks": 1,
+    "num_running_inputs": 1
+  }
+}

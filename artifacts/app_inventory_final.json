@@ -1,0 +1,226 @@
+[
+  {
+    "app_id": "ap-AL6REwDCOoBGVs5JO0UxZj",
+    "description": "fast8b-demo",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-11-13 08:24:24-05:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-0NmnZQFyAvVkuEENNSk2fh",
+    "description": "fast8b-engine-b",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-11-13 10:35:51-05:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-FPTHvyOBCdSBQrpqA1gopf",
+    "description": "nanonas-search",
+    "state": "deployed",
+    "tasks": "9",
+    "created_at": "2026-11-15 13:49:57-05:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-E8YCSmIB8I5Xzg3e5tddx4",
+    "description": "pcbmach-jointscal",
+    "state": "ephemeral",
+    "tasks": "0",
+    "created_at": "2026-11-15 14:21:45-05:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-Lzo7x2qtGiel3ktJsZNlwv",
+    "description": "nanobias",
+    "state": "ephemeral",
+    "tasks": "1",
+    "created_at": "2026-11-15 14:21:48-05:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-ckK7D2c77Wqazi0C2CFUqK",
+    "description": "nanobias",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 13:59:50-05:00",
+    "stopped_at": "2026-11-15 14:19:15-05:00"
+  },
+  {
+    "app_id": "ap-J8HXqT3iMN2kImcQpcBrKi",
+    "description": "astra-arch-diagnostic-a100",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 14:08:33-05:00",
+    "stopped_at": "2026-11-15 14:19:15-05:00"
+  },
+  {
+    "app_id": "ap-zn58ABXLCqBzGZGZ9X8U9l",
+    "description": "pcbmach-jointscal",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 14:09:15-05:00",
+    "stopped_at": "2026-11-15 14:16:01-05:00"
+  },
+  {
+    "app_id": "ap-o5sC2VIOxwtFNn7rFFF0CW",
+    "description": "biasmoe",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 13:50:50-05:00",
+    "stopped_at": "2026-11-15 14:14:02-05:00"
+  },
+  {
+    "app_id": "ap-KV0sbxJCyDv1Kn6dQ5af4H",
+    "description": "astra-arch-experiment",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 14:01:19-05:00",
+    "stopped_at": "2026-11-15 14:08:10-05:00"
+  },
+  {
+    "app_id": "ap-sUx3d3Zm5enXnUCO33IQ83",
+    "description": "nanonas",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 13:30:38-05:00",
+    "stopped_at": "2026-11-15 14:05:37-05:00"
+  },
+  {
+    "app_id": "ap-eEvlw8fev0vw03bfZBXK0H",
+    "description": "nanonas-data",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 14:00:50-05:00",
+    "stopped_at": "2026-11-15 14:01:28-05:00"
+  },
+  {
+    "app_id": "ap-lCt0OZeiHoPUWPClfpOMNM",
+    "description": "astra-arch-experiment",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 13:56:04-05:00",
+    "stopped_at": "2026-11-15 14:00:51-05:00"
+  },
+  {
+    "app_id": "ap-tIb8h8SVdu75bousVDr9Wu",
+    "description": "astra-arch-experiment",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 13:53:38-05:00",
+    "stopped_at": "2026-11-15 13:56:04-05:00"
+  },
+  {
+    "app_id": "ap-0wXIxuQexvnzWwtpzH1m7d",
+    "description": "astra-arch-experiment",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:47:38-05:00",
+    "stopped_at": "2026-11-15 13:52:22-05:00"
+  },
+  {
+    "app_id": "ap-diLudFjFT8dYKdwKdPeYVg",
+    "description": "seedtok",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 13:18:14-05:00",
+    "stopped_at": "2026-11-15 13:51:25-05:00"
+  },
+  {
+    "app_id": "ap-LgUAMZ0ZY3ih8qMC5v8WZL",
+    "description": "seedtok",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:17:28-05:00",
+    "stopped_at": "2026-11-15 13:17:40-05:00"
+  },
+  {
+    "app_id": "ap-YmepYjnWac14ygHkZUqalH",
+    "description": "primnas-attn-scale",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 13:00:16-05:00",
+    "stopped_at": "2026-11-15 13:09:09-05:00"
+  },
+  {
+    "app_id": "ap-QPEapK4U4vCGfsC9VrU28p",
+    "description": "primnas-attn-scale",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:50:18-05:00",
+    "stopped_at": "2026-11-15 13:00:04-05:00"
+  },
+  {
+    "app_id": "ap-zkBsBQFXmANVTEAdirfQVe",
+    "description": "biasmoe",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:36:23-05:00",
+    "stopped_at": "2026-11-15 12:51:06-05:00"
+  },
+  {
+    "app_id": "ap-IIueWvaDc620bxaYdnhTnC",
+    "description": "primnas-attn-scale",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:39:45-05:00",
+    "stopped_at": "2026-11-15 12:50:17-05:00"
+  },
+  {
+    "app_id": "ap-7GN5O3qojSLZvMfzASS66q",
+    "description": "astra-arch-experiment",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:42:04-05:00",
+    "stopped_at": "2026-11-15 12:47:05-05:00"
+  },
+  {
+    "app_id": "ap-bHxD4degYN6qkorzM2Yiug",
+    "description": "astra-arch-experiment",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:41:10-05:00",
+    "stopped_at": "2026-11-15 12:41:54-05:00"
+  },
+  {
+    "app_id": "ap-FfwndPcmX3baFuVVJAMo3j",
+    "description": "astra-arch-experiment",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:40:28-05:00",
+    "stopped_at": "2026-11-15 12:40:43-05:00"
+  },
+  {
+    "app_id": "ap-GzyVaoE27cBUPW3G7ElHIT",
+    "description": "astra-arch-experiment",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:35:31-05:00",
+    "stopped_at": "2026-11-15 12:40:37-05:00"
+  },
+  {
+    "app_id": "ap-6WSVtFgPo6OKzQvVvmX8GK",
+    "description": "biasmoe-think",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:23:00-05:00",
+    "stopped_at": "2026-11-15 12:36:12-05:00"
+  },
+  {
+    "app_id": "ap-4oHi9MADwpS3n9Z5dY0Jad",
+    "description": "lsq-mem-layers",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:08:10-05:00",
+    "stopped_at": "2026-11-15 12:23:36-05:00"
+  },
+  {
+    "app_id": "ap-1yQckhbtbdjDhbIjrP0gks",
+    "description": "biasmoe-think",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-15 12:17:31-05:00",
+    "stopped_at": "2026-11-15 12:22:55-05:00"
+  }
+]

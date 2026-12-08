@@ -1,0 +1,92 @@
+[
+  {
+    "proposal": {
+      "name": "Convolutional context keys",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "lin",
+          10,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Primer (So et al., 2021), loosely related through causal convolution in attention projections; here only keys use a full-matrix two-tap convolution.",
+      "rationale": "Lets each key encode its current token and predecessor with independent maps, allowing learned alignment instead of committing every head to shifted keys."
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9879496,
+    "width": 420,
+    "score": 0.8693996346040692,
+    "metrics": {
+      "lm_loss": 2.771048665046692,
+      "lm_accuracy": 0.233154296875,
+      "recall_loss": 2.796098381280899,
+      "recall_accuracy": 0.05078125,
+      "copy_loss": 2.7969543039798737,
+      "copy_accuracy": 0.0546875,
+      "count_loss": 2.6633734703063965,
+      "count_accuracy": 0.10540771484375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 53.54749575599999,
+    "train_tokens": 4915200,
+    "device": "NVIDIA L40S"
+  }
+]

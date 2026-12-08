@@ -1,0 +1,163 @@
+{
+  "rl_48": [
+    {
+      "name": "rl_0002",
+      "proxy_validation": 0.6160258999688697,
+      "fresh_test_mean": 0.6456992215588583,
+      "fresh_test_sample_sd": 0.02448875777142263,
+      "n": 3
+    },
+    {
+      "name": "rl_0011",
+      "proxy_validation": 0.653964144113059,
+      "fresh_test_mean": 0.6584788635920232,
+      "fresh_test_sample_sd": 0.013827812181159204,
+      "n": 3
+    },
+    {
+      "name": "rl_0013",
+      "proxy_validation": 0.6645290155141155,
+      "fresh_test_mean": 0.6662482154505338,
+      "fresh_test_sample_sd": 0.008111865366249804,
+      "n": 3
+    }
+  ],
+  "rl_960": [
+    {
+      "name": "rl_0002",
+      "proxy_validation": 0.6160258999688697,
+      "fresh_test_mean": 0.6456992215588583,
+      "fresh_test_sample_sd": 0.02448875777142263,
+      "n": 3
+    },
+    {
+      "name": "rl_0224",
+      "proxy_validation": 0.6160258999688697,
+      "fresh_test_mean": 0.6456992215588583,
+      "fresh_test_sample_sd": 0.02448875777142263,
+      "n": 3
+    },
+    {
+      "name": "rl_0384",
+      "proxy_validation": 0.6176252069476766,
+      "fresh_test_mean": 0.6174717852108982,
+      "fresh_test_sample_sd": 0.002951506262994167,
+      "n": 3
+    }
+  ],
+  "random_48": [
+    {
+      "name": "random_0032",
+      "proxy_validation": 0.6401189132506501,
+      "fresh_test_mean": 0.6469159690302587,
+      "fresh_test_sample_sd": 0.01394518432230661,
+      "n": 3
+    },
+    {
+      "name": "random_0027",
+      "proxy_validation": 0.6713873450396803,
+      "fresh_test_mean": 0.6779296367379395,
+      "fresh_test_sample_sd": 0.003093576248452977,
+      "n": 3
+    },
+    {
+      "name": "random_0037",
+      "proxy_validation": 0.6757804752477778,
+      "fresh_test_mean": 0.6705247709808643,
+      "fresh_test_sample_sd": 0.014580395626030893,
+      "n": 3
+    }
+  ],
+  "random_960": [
+    {
+      "name": "random_0617",
+      "proxy_validation": 0.6124786180589203,
+      "fresh_test_mean": 0.6168088701334287,
+      "fresh_test_sample_sd": 0.014399517058588832,
+      "n": 3
+    },
+    {
+      "name": "random_0638",
+      "proxy_validation": 0.6133838850193272,
+      "fresh_test_mean": 0.630341982603879,
+      "fresh_test_sample_sd": 0.009959541926832145,
+      "n": 3
+    },
+    {
+      "name": "random_0153",
+      "proxy_validation": 0.6160258999688697,
+      "fresh_test_mean": 0.6456992215588583,
+      "fresh_test_sample_sd": 0.02448875777142263,
+      "n": 3
+    }
+  ],
+  "astra_zero": [
+    {
+      "name": "Previous-key current-value attention",
+      "proxy_validation": 0.3845872880260387,
+      "fresh_test_mean": 0.4323345536557726,
+      "fresh_test_sample_sd": 0.02619372740171312,
+      "n": 3
+    },
+    {
+      "name": "Sigmoid accumulation attention",
+      "proxy_validation": 0.5336180574518067,
+      "fresh_test_mean": 0.559964702950654,
+      "fresh_test_sample_sd": 0.018780413765731845,
+      "n": 3
+    },
+    {
+      "name": "Normalized query-key attention",
+      "proxy_validation": 0.5387350895096749,
+      "fresh_test_mean": 0.5557302444289013,
+      "fresh_test_sample_sd": 0.009831615623815182,
+      "n": 3
+    }
+  ],
+  "astra_recursive": [
+    {
+      "name": "Nonlinear contextual keys",
+      "proxy_validation": 0.3024606889142812,
+      "fresh_test_mean": 0.43081117771012273,
+      "fresh_test_sample_sd": 0.07142289382994474,
+      "n": 3
+    },
+    {
+      "name": "Convolutional context keys",
+      "proxy_validation": 0.32209530700726297,
+      "fresh_test_mean": 0.39535687440166223,
+      "fresh_test_sample_sd": 0.0812787470708077,
+      "n": 3
+    },
+    {
+      "name": "Shifted attention with diagonal side memory",
+      "proxy_validation": 0.3286837463023138,
+      "fresh_test_mean": 0.3452413159468666,
+      "fresh_test_sample_sd": 0.007081480854506259,
+      "n": 3
+    }
+  ],
+  "hand": [
+    {
+      "name": "softmax_4h",
+      "proxy_validation": 0.5491817094021186,
+      "fresh_test_mean": 0.5683809111185778,
+      "fresh_test_sample_sd": 0.021783190318533714,
+      "n": 3
+    },
+    {
+      "name": "softmax_1h",
+      "proxy_validation": 0.562045384218704,
+      "fresh_test_mean": 0.576255118873472,
+      "fresh_test_sample_sd": 0.002288457698281168,
+      "n": 3
+    },
+    {
+      "name": "linear_relu",
+      "proxy_validation": 0.5623689615146156,
+      "fresh_test_mean": 0.5765423059392883,
+      "fresh_test_sample_sd": 0.023298491862392263,
+      "n": 3
+    }
+  ]
+}

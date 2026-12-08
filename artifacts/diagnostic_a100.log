@@ -1,0 +1,85 @@
+✓ Initialized. View run at 
+https://modal.com/apps/st-hou2020/main/ap-J8HXqT3iMN2kImcQpcBrKi
+✓ Created objects.
+├── 🔨 Created mount cloud_diag.py
+├── 🔨 Created mount .
+└── 🔨 Created function batch_eval.
+{"launch": "diagnostic_a100_seed404_000", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 21.334792418690633}
+{"launch": "diagnostic_a100_seed404_001", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 21.561751938690634}
+{"launch": "diagnostic_a100_seed404_002", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 21.78871145869063}
+{"launch": "diagnostic_a100_seed404_003", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 22.015670978690633}
+{'name': 'Nonlinear contextual keys', 'score': 0.33631574719890706, 'seconds': 55.381014377, 'status': 'ok'}
+{"done": "diagnostic_a100_seed404_001", "seconds": 206.4094841480255, "cumulative_upper": 22.18395298887208}
+{"launch": "diagnostic_a100_seed404_004", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 22.18395298887208}
+{"done": "diagnostic_a100_seed404_000", "seconds": 258.6033627986908, "cumulative_upper": 22.384958473212347}
+{'name': 'Previous-key current-value attention', 'score': 0.6099647684982769, 'seconds': 52.16892787700001, 'status': 'ok'}
+{'name': 'rl_0002', 'score': 0.4089798454558631, 'seconds': 28.826175562000003, 'status': 'ok'}
+{"done": "diagnostic_a100_seed404_002", "seconds": 287.46630907058716, "cumulative_upper": 22.37710035034724}
+{'name': 'random_0617', 'score': 0.5175837106518665, 'seconds': 27.68127642899998, 'status': 'ok'}
+{"done": "diagnostic_a100_seed404_003", "seconds": 315.14638090133667, "cumulative_upper": 22.37710035034724}
+{"done": "diagnostic_a100_seed404_004", "seconds": 155.40164709091187, "cumulative_upper": 22.286442967007357}
+{"launch": "diagnostic_a100_seed505_000", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 22.286442967007357}
+{"launch": "diagnostic_a100_seed505_001", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 22.513402487007358}
+{"launch": "diagnostic_a100_seed505_002", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 22.74036200700736}
+{"launch": "diagnostic_a100_seed505_003", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 22.967321527007357}
+{'name': 'standard_softmax_4h', 'score': 0.761791139322103, 'seconds': 46.65119021700002, 'status': 'ok'}
+{"done": "diagnostic_a100_seed505_000", "seconds": 49.003557205200195, "cumulative_upper": 23.03691631723273}
+{"launch": "diagnostic_a100_seed505_004", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 23.03691631723273}
+{'name': 'Previous-key current-value attention', 'score': 0.629107785667472, 'seconds': 48.93488134500001, 'status': 'ok'}
+{"done": "diagnostic_a100_seed505_001", "seconds": 105.60266995429993, "cumulative_upper": 23.141996487187278}
+{'name': 'Nonlinear contextual keys', 'score': 0.43704259227737774, 'seconds': 56.57798690200002, 'status': 'ok'}
+{"done": "diagnostic_a100_seed505_002", "seconds": 134.11457204818726, "cumulative_upper": 23.03799295927861}
+{'name': 'rl_0002', 'score': 0.40599557260266983, 'seconds': 28.48541042400001, 'status': 'ok'}
+{'name': 'random_0617', 'score': 0.5190372435234649, 'seconds': 30.147857986, 'status': 'ok'}
+{"done": "diagnostic_a100_seed505_003", "seconds": 144.1401629447937, "cumulative_upper": 22.94027507583848}
+{'name': 'standard_softmax_4h', 'score': 0.7862739768107386, 'seconds': 45.43138759599998, 'status': 'ok'}
+{"done": "diagnostic_a100_seed505_004", "seconds": 130.55820298194885, "cumulative_upper": 22.834041846780043}
+{"launch": "diagnostic_a100_seed606_000", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 22.834041846780043}
+{"launch": "diagnostic_a100_seed606_001", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 23.06100136678004}
+{"launch": "diagnostic_a100_seed606_002", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 23.28796088678004}
+{"launch": "diagnostic_a100_seed606_003", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 23.514920406780043}
+{"done": "diagnostic_a100_seed606_000", "seconds": 47.520819902420044, "cumulative_upper": 23.583585580026064}
+{"launch": "diagnostic_a100_seed606_004", "count": 1, "cap": 0.22695952, "estimated_cost": 0.0438872, "cumulative_upper_before": 23.583585580026064}
+{'name': 'Previous-key current-value attention', 'score': 0.8778277371189989, 'seconds': 47.45640219799998, 'status': 'ok'}
+{"done": "diagnostic_a100_seed606_002", "seconds": 75.86644315719604, "cumulative_upper": 23.670022325227897}
+{'name': 'rl_0002', 'score': 0.4147204997060008, 'seconds': 28.341933617999985, 'status': 'ok'}
+{"done": "diagnostic_a100_seed606_001", "seconds": 81.65041995048523, "cumulative_upper": 23.533125872520053}
+{'name': 'Nonlinear contextual keys', 'score': 0.3923892101697492, 'seconds': 50.976076473, 'status': 'ok'}
+Stopping app - uncaught exception raised locally: ConflictError('workspace <modal-workspace> is disabled').
+Traceback (most recent call last):
+  File "diagnose_scale.py", line 26, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "diagnose_scale.py", line 21, in main
+    d['extra_seeds'][str(seed)]=evaluate_many(props,{**config,'seed':seed},f'diagnostic_a100_seed{seed}',chunk=1)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "run_experiment.py", line 57, in evaluate_many
+    result=[r for f in futures for r in f.result()]
+                                        ^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "run_experiment.py", line 37, in remote_eval
+    result=batch_eval.remote(proposals,config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_object.py", line 45, in wrapped
+    return await method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_functions.py", line 1765, in remote
+    return await self._call_function(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_functions.py", line 1703, in _call_function
+    return await invocation.run_function()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_functions.py", line 485, in run_function
+    self.attempt_token = await self._retry_input(metadata)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_functions.py", line 505, in _retry_input
+    retry_response = await self.stub.AttemptRetry(retry_request, metadata=metadata)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+modal.exception.ConflictError: workspace <modal-workspace> is disabled

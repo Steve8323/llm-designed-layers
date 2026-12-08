@@ -1,0 +1,76 @@
+[
+  {
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "relu",
+          1,
+          -1
+        ],
+        [
+          "relu",
+          2,
+          -1
+        ],
+        [
+          "score",
+          4,
+          5
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          3
+        ]
+      ],
+      "heads": 4,
+      "name": "linear_relu",
+      "nearest_design": "linear_relu"
+    },
+    "seed": 404,
+    "budget": 1000000,
+    "layers": 4,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 967928,
+    "width": 172,
+    "score": 0.4607302015416882,
+    "metrics": {
+      "lm_loss": 2.436230957508087,
+      "lm_accuracy": 0.28619384765625,
+      "recall_loss": 2.560347318649292,
+      "recall_accuracy": 0.1552734375,
+      "copy_loss": 0.16549464873969555,
+      "copy_accuracy": 0.94140625,
+      "count_loss": 1.165703997015953,
+      "count_accuracy": 0.46612548828125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 25.905327129,
+    "train_tokens": 4915200,
+    "device": "NVIDIA L40S"
+  }
+]

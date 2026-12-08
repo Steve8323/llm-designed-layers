@@ -1,0 +1,14 @@
+{
+  "time": 1794769712.0630898,
+  "stopped_app": "ap-KV0sbxJCyDv1Kn6dQ5af4H",
+  "reason": "Provider reports waiting forGPU_L40S capacity; no containers observed",
+  "evidence": "artifacts/l40s_capacity.log",
+  "canceled_calls_charged_full_cap": true,
+  "new_gpu": "A100",
+  "new_rate_per_sec": 0.00062696,
+  "timeout": 300,
+  "startup_timeout": 60,
+  "scaledown": 2,
+  "precision": "FP32 unchanged",
+  "paired_seed404_rerun": true
+}

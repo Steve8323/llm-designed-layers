@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-15T17:42:37.851670+00:00",
+  "hashes": {
+    "engine.py": "21993ba28429b71aa55893d0b297fbae95e222bb2d96e88ec927589b7cef7773",
+    "harness.py": "c10567787e234b7e2c2b3a14ee9b8c1556d329ba393d267079f001e531767ed1",
+    "cloud.py": "3c0594197e44cd5085bacb68626a0312901bc555f7c1bd529e7b5391665f9a3e",
+    "run_experiment.py": "7093aeb5b84fec2104575a248decc50b518a9c23cb17c9e4ab0465cdde030c35",
+    "original_primnas.py": "47b4fd0968f9d1f25d14895c027bfabc1507f48b63d45f5311699d6154f94df0",
+    "data/input.txt": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "proposals/spec.txt": "9e7c5a7081b8950a710d598e97380a5b654fccc8fe2913766323d2b7476e97b9"
+  }
+}

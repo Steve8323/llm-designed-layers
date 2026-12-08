@@ -1,0 +1,900 @@
+{
+  "date_utc": "2026-11-15T18:08:28.261540+00:00",
+  "scope": "Literature/mechanism audit and arithmetic decomposition of saved seed0 100k-cap 1200-step validation measurements only. No new training/inference. Not a causal ablation or fresh-seed/scale result.",
+  "inputs_sha256": {
+    "astra_zero.json": "06138ea610f4fc549733bb88b551b0144326a6430749c80bab7ac29ecf2534c3",
+    "astra_recursive.json": "44bd847fb97706baac5b33ee47e95f8db0ce0c61a08df279ebecf884c2732566"
+  },
+  "sources": {
+    "induction": {
+      "title": "Olsson et al. (2022), In-context Learning and Induction Heads",
+      "url": "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html",
+      "support": "Previous-token composition and smeared-key intervention; smeared keys interpolate current and previous keys using a scalar sigmoid coefficient."
+    },
+    "primer": {
+      "title": "So et al. (2021), Primer: Searching for Efficient Transformers for Language Modeling",
+      "url": "https://arxiv.org/abs/2109.08668",
+      "support": "Primitive-level architecture search; squared ReLU and depthwise convolutions after Q, K and V projections."
+    },
+    "sigmoid": {
+      "title": "Ramapuram et al. (2024; revised 2025), Theory, Analysis, and Best Practices for Sigmoid Self-Attention",
+      "url": "https://arxiv.org/html/2409.04431v2",
+      "support": "Elementwise sigmoid attention; sections G.3.3/G.6 discuss output hybrid normalization, including versions without sequence-length bias."
+    },
+    "qknorm": {
+      "title": "Henry et al. (2020), Query-Key Normalization for Transformers",
+      "url": "https://arxiv.org/abs/2010.04245",
+      "support": "Per-head L2-normalized queries/keys with learned score scale."
+    },
+    "fast_weights": {
+      "title": "Ba et al. (2016), Using Fast Weights to Attend to the Recent Past",
+      "url": "https://arxiv.org/abs/1610.06258",
+      "support": "Temporary associative fast-weight state attends to recent activity; conceptual family, not an exact diagonal-memory implementation match."
+    }
+  },
+  "top3_audits": [
+    {
+      "condition": "astra_zero",
+      "selection_rank": 1,
+      "name": "Previous-key current-value attention",
+      "live_program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          3
+        ],
+        [
+          "exp",
+          5,
+          -1
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          4
+        ],
+        [
+          "lin",
+          8,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "proposer_nearest_design": "Induction-head mechanism described by Olsson et al. (2022), with explicit shifted keys.",
+      "proxy_score": 0.3845872880260387,
+      "proxy_metrics": {
+        "lm_loss": 2.5214229226112366,
+        "lm_accuracy": 0.26513671875,
+        "recall_loss": 0.011255844496190548,
+        "recall_accuracy": 1.0,
+        "copy_loss": 1.8899839520454407,
+        "copy_accuracy": 0.408203125,
+        "count_loss": 1.1032582521438599,
+        "count_accuracy": 0.53955078125
+      },
+      "mechanism": "For normalized block inputs x, q_t=Lq(x_t), k_j=Lk(x_(j-1)) with zero-padded shift input, v_j=Lv(x_j); output Lo(sum_(j<=t) softmax_j(q_t dot k_j/sqrt(head_width))*v_j). Four heads. Explicit alignment places the preceding key at the current value position.",
+      "nearest_design_audit": "Direct architectural encoding of the known previous-token/induction mechanism. Olsson et al. also test current/previous smeared keys.",
+      "sources": [
+        "induction"
+      ],
+      "novelty_class": "known_mechanism_instantiation",
+      "novelty_boundary": "Not evidence of a new attention principle; does not exactly reproduce the learned two-head induction circuit or the published smeared-key parameterization."
+    },
+    {
+      "condition": "astra_zero",
+      "selection_rank": 2,
+      "name": "Sigmoid accumulation attention",
+      "live_program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "sigmoid",
+          4,
+          -1
+        ],
+        [
+          "apply",
+          5,
+          3
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "proposer_nearest_design": "Sigmoid Attention (Ramapuram et al., 2024), with output normalization and no explicit length bias.",
+      "proxy_score": 0.5336180574518067,
+      "proxy_metrics": {
+        "lm_loss": 2.5742454528808594,
+        "lm_accuracy": 0.255859375,
+        "recall_loss": 2.659392476081848,
+        "recall_accuracy": 0.123046875,
+        "copy_loss": 1.0501494407653809,
+        "copy_accuracy": 0.634765625,
+        "count_loss": 0.9213489890098572,
+        "count_accuracy": 0.655029296875
+      },
+      "mechanism": "q,k,v are learned current-token projections. Causal elementwise sigmoid(qk/sqrt(head_width)) weights are not row-normalized. The weighted value sum receives full-width non-affine layer normalization, then a learned output projection.",
+      "nearest_design_audit": "Strong match to known sigmoid attention with hybrid/output normalization; absence of explicit length bias is also studied in Ramapuram et al. revised paper.",
+      "sources": [
+        "sigmoid"
+      ],
+      "novelty_class": "known_mechanism_variant",
+      "novelty_boundary": "Not a new sigmoid kernel or normalization principle. Projection order, shared scaffold and exact parameterization differ from published full models."
+    },
+    {
+      "condition": "astra_zero",
+      "selection_rank": 3,
+      "name": "Normalized query-key attention",
+      "live_program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          3,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          5
+        ],
+        [
+          "lin",
+          9,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "proposer_nearest_design": "QKNorm (Henry et al., 2020); uses layer normalization rather than its L2 normalization.",
+      "proxy_score": 0.5387350895096749,
+      "proxy_metrics": {
+        "lm_loss": 2.559344470500946,
+        "lm_accuracy": 0.260986328125,
+        "recall_loss": 2.75524640083313,
+        "recall_accuracy": 0.109375,
+        "copy_loss": 1.05277019739151,
+        "copy_accuracy": 0.6484375,
+        "count_loss": 0.8870745003223419,
+        "count_accuracy": 0.6982421875
+      },
+      "mechanism": "Learned Q and K each receive non-affine full-width layer normalization before splitting into four heads; scaled softmax attention then mixes projected V and applies an output projection.",
+      "nearest_design_audit": "Related to QKNorm, but the original uses per-head L2 normalization and a learned scale. This program uses full-width layer normalization and retains fixed inverse-square-root head scaling.",
+      "sources": [
+        "qknorm"
+      ],
+      "novelty_class": "known_mechanism_variant",
+      "novelty_boundary": "Query/key normalization is known; this is not an exact reproduction of Henry et al. QKNorm and is not evidence of novelty."
+    },
+    {
+      "condition": "astra_recursive",
+      "selection_rank": 1,
+      "name": "Nonlinear contextual keys",
+      "live_program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "relu",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          6,
+          5
+        ],
+        [
+          "exp",
+          7,
+          -1
+        ],
+        [
+          "norm",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "proposer_nearest_design": "Primer (So et al., 2021), loosely related through temporal attention projections; here keys use a nonlinear full-matrix two-tap convolution.",
+      "proxy_score": 0.3024606889142812,
+      "proxy_metrics": {
+        "lm_loss": 2.542492389678955,
+        "lm_accuracy": 0.27001953125,
+        "recall_loss": 0.022033296059817076,
+        "recall_accuracy": 1.0,
+        "copy_loss": 1.0148072093725204,
+        "copy_accuracy": 0.6640625,
+        "count_loss": 1.0463096797466278,
+        "count_accuracy": 0.591064453125
+      },
+      "mechanism": "k_j=ReLU(Lprev(x_(j-1))+Lcurrent(x_j)); q_t=Lq(x_t), v_j=Lv(x_j). Standard causal scaled softmax attention and learned output projection follow. This is a nonlinear full-matrix two-tap temporal key encoder.",
+      "nearest_design_audit": "Combines current/previous-key context (related to smeared keys) with a nonlinear temporal key encoder. Primer is a related convolution-in-attention precedent, but uses depthwise convolutions after Q/K/V and squared ReLU elsewhere; it is not the same model.",
+      "sources": [
+        "induction",
+        "primer"
+      ],
+      "novelty_class": "known_mechanism_recombination_exact_prior_not_established",
+      "novelty_boundary": "A local recombination of known mechanisms. An exact prior for this twelve-instruction program was not established; that absence does not establish architectural discovery."
+    },
+    {
+      "condition": "astra_recursive",
+      "selection_rank": 2,
+      "name": "Convolutional context keys",
+      "live_program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "lin",
+          10,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "proposer_nearest_design": "Primer (So et al., 2021), loosely related through causal convolution in attention projections; here only keys use a full-matrix two-tap convolution.",
+      "proxy_score": 0.32209530700726297,
+      "proxy_metrics": {
+        "lm_loss": 2.5428492426872253,
+        "lm_accuracy": 0.271728515625,
+        "recall_loss": 0.020700086373835802,
+        "recall_accuracy": 0.998046875,
+        "copy_loss": 0.9758032858371735,
+        "copy_accuracy": 0.6796875,
+        "count_loss": 1.3042232692241669,
+        "count_accuracy": 0.482177734375
+      },
+      "mechanism": "k_j=Lprev(x_(j-1))+Lcurrent(x_j), with independent full matrices; q_t=Lq(x_t), v_j=Lv(x_j), followed by ordinary causal softmax and output projection. This is a full-matrix causal convolution with two temporal taps applied only to keys.",
+      "nearest_design_audit": "Closer to a generalized smeared-key mechanism than a full Primer reproduction. Independent key matrices are more general than scalar interpolation of a shared projection; Primer provides a separate convolutional attention precedent.",
+      "sources": [
+        "induction",
+        "primer"
+      ],
+      "novelty_class": "known_mechanism_generalization",
+      "novelty_boundary": "Known temporal-key contextualization, not a new attention principle. Exact program equivalence to a published architecture is not claimed."
+    },
+    {
+      "condition": "astra_recursive",
+      "selection_rank": 3,
+      "name": "Shifted attention with diagonal side memory",
+      "live_program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          7
+        ],
+        [
+          "mul",
+          2,
+          7
+        ],
+        [
+          "cummean",
+          9,
+          -1
+        ],
+        [
+          "mul",
+          10,
+          3
+        ],
+        [
+          "add",
+          8,
+          11
+        ]
+      ],
+      "heads": 4,
+      "proposer_nearest_design": "Induction-head attention combined with diagonal fast-weight memory, related to Ba et al. (2016).",
+      "proxy_score": 0.3286837463023138,
+      "proxy_metrics": {
+        "lm_loss": 2.5041210055351257,
+        "lm_accuracy": 0.277099609375,
+        "recall_loss": 0.016435436555184424,
+        "recall_accuracy": 0.998046875,
+        "copy_loss": 1.7304556369781494,
+        "copy_accuracy": 0.484375,
+        "count_loss": 0.6462678164243698,
+        "count_accuracy": 0.79638671875
+      },
+      "mechanism": "k is a one-position shift of a learned projection; ordinary shifted-key softmax attention is added to q_t elementwise-multiplied by mean_(j<=t)(k_j elementwise-multiplied by v_j). The side state stores only coordinatewise key/value products.",
+      "nearest_design_audit": "Known induction-style attention plus a diagonal associative fast-weight-like summary. Ba et al. is a broad associative-memory precedent; this diagonal prefix mean is not their full fast-weight matrix dynamics.",
+      "sources": [
+        "induction",
+        "fast_weights"
+      ],
+      "novelty_class": "known_mechanism_recombination_exact_prior_not_established",
+      "novelty_boundary": "Combination of known retrieval and elementwise prefix-memory ideas; no exhaustive novelty result. The side branch lacks cross-coordinate outer-product state and is not Mamba or GLA."
+    }
+  ],
+  "component_comparisons": [
+    {
+      "comparison": "recursive winner versus zero-shot winner",
+      "old_program": "Previous-key current-value attention",
+      "new_program": "Nonlinear contextual keys",
+      "old_score": 0.3845872880260387,
+      "new_score": 0.3024606889142812,
+      "net_composite_reduction": 0.08212659911175751,
+      "parts": {
+        "lm": {
+          "old_loss": 2.5214229226112366,
+          "new_loss": 2.542492389678955,
+          "loss_reduction_nats": -0.021069467067718506,
+          "composite_reduction_contribution": -0.000949900489149088,
+          "percent_of_net_composite_reduction": -1.156629520061421,
+          "accuracy_change_percentage_points": 0.48828125
+        },
+        "recall": {
+          "old_loss": 0.011255844496190548,
+          "new_loss": 0.022033296059817076,
+          "loss_reduction_nats": -0.010777451563626528,
+          "composite_reduction_contribution": -0.0009717859952665623,
+          "percent_of_net_composite_reduction": -1.1832780192738288,
+          "accuracy_change_percentage_points": 0.0
+        },
+        "copy": {
+          "old_loss": 1.8899839520454407,
+          "new_loss": 1.0148072093725204,
+          "loss_reduction_nats": 0.8751767426729202,
+          "composite_reduction_contribution": 0.07891332165972366,
+          "percent_of_net_composite_reduction": 96.08740957645009,
+          "accuracy_change_percentage_points": 25.5859375
+        },
+        "count": {
+          "old_loss": 1.1032582521438599,
+          "new_loss": 1.0463096797466278,
+          "loss_reduction_nats": 0.056948572397232056,
+          "composite_reduction_contribution": 0.00513496393644955,
+          "percent_of_net_composite_reduction": 6.25249796288522,
+          "accuracy_change_percentage_points": 5.1513671875
+        }
+      }
+    },
+    {
+      "comparison": "linear contextual keys versus zero-shot winner",
+      "old_program": "Previous-key current-value attention",
+      "new_program": "Convolutional context keys",
+      "old_score": 0.3845872880260387,
+      "new_score": 0.32209530700726297,
+      "net_composite_reduction": 0.06249198101877573,
+      "parts": {
+        "lm": {
+          "old_loss": 2.5214229226112366,
+          "new_loss": 2.5428492426872253,
+          "loss_reduction_nats": -0.02142632007598877,
+          "composite_reduction_contribution": -0.0009659889286915199,
+          "percent_of_net_composite_reduction": -1.545780615278124,
+          "accuracy_change_percentage_points": 0.6591796875
+        },
+        "recall": {
+          "old_loss": 0.011255844496190548,
+          "new_loss": 0.020700086373835802,
+          "loss_reduction_nats": -0.009444241877645254,
+          "composite_reduction_contribution": -0.0008515725576146675,
+          "percent_of_net_composite_reduction": -1.362690930471243,
+          "accuracy_change_percentage_points": -0.1953125
+        },
+        "copy": {
+          "old_loss": 1.8899839520454407,
+          "new_loss": 0.9758032858371735,
+          "loss_reduction_nats": 0.9141806662082672,
+          "composite_reduction_contribution": 0.08243024460095225,
+          "percent_of_net_composite_reduction": 131.90531530147211,
+          "accuracy_change_percentage_points": 27.1484375
+        },
+        "count": {
+          "old_loss": 1.1032582521438599,
+          "new_loss": 1.3042232692241669,
+          "loss_reduction_nats": -0.200965017080307,
+          "composite_reduction_contribution": -0.018120702095870297,
+          "percent_of_net_composite_reduction": -28.996843755722715,
+          "accuracy_change_percentage_points": -5.7373046875
+        }
+      }
+    },
+    {
+      "comparison": "nonlinear versus linear contextual keys",
+      "old_program": "Convolutional context keys",
+      "new_program": "Nonlinear contextual keys",
+      "old_score": 0.32209530700726297,
+      "new_score": 0.3024606889142812,
+      "net_composite_reduction": 0.01963461809298178,
+      "parts": {
+        "lm": {
+          "old_loss": 2.5428492426872253,
+          "new_loss": 2.542492389678955,
+          "loss_reduction_nats": 0.00035685300827026367,
+          "composite_reduction_contribution": 1.6088439542431802e-05,
+          "percent_of_net_composite_reduction": 0.08193915189102899,
+          "accuracy_change_percentage_points": -0.1708984375
+        },
+        "recall": {
+          "old_loss": 0.020700086373835802,
+          "new_loss": 0.022033296059817076,
+          "loss_reduction_nats": -0.0013332096859812737,
+          "composite_reduction_contribution": -0.00012021343765189473,
+          "percent_of_net_composite_reduction": -0.6122524873293255,
+          "accuracy_change_percentage_points": 0.1953125
+        },
+        "copy": {
+          "old_loss": 0.9758032858371735,
+          "new_loss": 1.0148072093725204,
+          "loss_reduction_nats": -0.039003923535346985,
+          "composite_reduction_contribution": -0.003516922941228589,
+          "percent_of_net_composite_reduction": -17.91184796451774,
+          "accuracy_change_percentage_points": -1.5625
+        },
+        "count": {
+          "old_loss": 1.3042232692241669,
+          "new_loss": 1.0463096797466278,
+          "loss_reduction_nats": 0.25791358947753906,
+          "composite_reduction_contribution": 0.023255666032319846,
+          "percent_of_net_composite_reduction": 118.4421612999561,
+          "accuracy_change_percentage_points": 10.888671875
+        }
+      }
+    },
+    {
+      "comparison": "diagonal side memory versus zero-shot winner",
+      "old_program": "Previous-key current-value attention",
+      "new_program": "Shifted attention with diagonal side memory",
+      "old_score": 0.3845872880260387,
+      "new_score": 0.3286837463023138,
+      "net_composite_reduction": 0.055903541723724914,
+      "parts": {
+        "lm": {
+          "old_loss": 2.5214229226112366,
+          "new_loss": 2.5041210055351257,
+          "loss_reduction_nats": 0.01730191707611084,
+          "composite_reduction_contribution": 0.000780043436361787,
+          "percent_of_net_composite_reduction": 1.3953381347764309,
+          "accuracy_change_percentage_points": 1.1962890625
+        },
+        "recall": {
+          "old_loss": 0.011255844496190548,
+          "new_loss": 0.016435436555184424,
+          "loss_reduction_nats": -0.005179592058993876,
+          "composite_reduction_contribution": -0.000467035736083645,
+          "percent_of_net_composite_reduction": -0.8354313907189169,
+          "accuracy_change_percentage_points": -0.1953125
+        },
+        "copy": {
+          "old_loss": 1.8899839520454407,
+          "new_loss": 1.7304556369781494,
+          "loss_reduction_nats": 0.15952831506729126,
+          "composite_reduction_contribution": 0.014384419314309576,
+          "percent_of_net_composite_reduction": 25.730783543907325,
+          "accuracy_change_percentage_points": 7.6171875
+        },
+        "count": {
+          "old_loss": 1.1032582521438599,
+          "new_loss": 0.6462678164243698,
+          "loss_reduction_nats": 0.45699043571949005,
+          "composite_reduction_contribution": 0.04120611470913718,
+          "percent_of_net_composite_reduction": 73.70930971203514,
+          "accuracy_change_percentage_points": 25.68359375
+        }
+      }
+    },
+    {
+      "comparison": "zero-shot winner versus zero-shot runner-up",
+      "old_program": "Sigmoid accumulation attention",
+      "new_program": "Previous-key current-value attention",
+      "old_score": 0.5336180574518067,
+      "new_score": 0.3845872880260387,
+      "net_composite_reduction": 0.14903076942576798,
+      "parts": {
+        "lm": {
+          "old_loss": 2.5742454528808594,
+          "new_loss": 2.5214229226112366,
+          "loss_reduction_nats": 0.0528225302696228,
+          "composite_reduction_contribution": 0.0023814625770997495,
+          "percent_of_net_composite_reduction": 1.5979670414880012,
+          "accuracy_change_percentage_points": 0.927734375
+        },
+        "recall": {
+          "old_loss": 2.659392476081848,
+          "new_loss": 0.011255844496190548,
+          "loss_reduction_nats": 2.6481366315856576,
+          "composite_reduction_contribution": 0.2387783491240645,
+          "percent_of_net_composite_reduction": 160.2208389878841,
+          "accuracy_change_percentage_points": 87.6953125
+        },
+        "copy": {
+          "old_loss": 1.0501494407653809,
+          "new_loss": 1.8899839520454407,
+          "loss_reduction_nats": -0.8398345112800598,
+          "composite_reduction_contribution": -0.07572656778694678,
+          "percent_of_net_composite_reduction": -50.812706717364215,
+          "accuracy_change_percentage_points": -22.65625
+        },
+        "count": {
+          "old_loss": 0.9213489890098572,
+          "new_loss": 1.1032582521438599,
+          "loss_reduction_nats": -0.18190926313400269,
+          "composite_reduction_contribution": -0.01640247448844945,
+          "percent_of_net_composite_reduction": -11.006099312007848,
+          "accuracy_change_percentage_points": -11.5478515625
+        }
+      }
+    },
+    {
+      "comparison": "zero-shot winner versus rl48 winner",
+      "old_program": "rl_0002",
+      "new_program": "Previous-key current-value attention",
+      "old_score": 0.6160258999688697,
+      "new_score": 0.3845872880260387,
+      "net_composite_reduction": 0.231438611942831,
+      "parts": {
+        "lm": {
+          "old_loss": 2.547629177570343,
+          "new_loss": 2.5214229226112366,
+          "loss_reduction_nats": 0.026206254959106445,
+          "composite_reduction_contribution": 0.0011814885646804585,
+          "percent_of_net_composite_reduction": 0.5104976022636641,
+          "accuracy_change_percentage_points": 0.634765625
+        },
+        "recall": {
+          "old_loss": 2.7990946769714355,
+          "new_loss": 0.011255844496190548,
+          "loss_reduction_nats": 2.787838832475245,
+          "composite_reduction_contribution": 0.2513750786506071,
+          "percent_of_net_composite_reduction": 108.61414892718969,
+          "accuracy_change_percentage_points": 92.1875
+        },
+        "copy": {
+          "old_loss": 2.075111448764801,
+          "new_loss": 1.8899839520454407,
+          "loss_reduction_nats": 0.18512749671936035,
+          "composite_reduction_contribution": 0.016692657590575564,
+          "percent_of_net_composite_reduction": 7.212563820033156,
+          "accuracy_change_percentage_points": 14.2578125
+        },
+        "count": {
+          "old_loss": 0.68392513692379,
+          "new_loss": 1.1032582521438599,
+          "loss_reduction_nats": -0.4193331152200699,
+          "composite_reduction_contribution": -0.037810612863032195,
+          "percent_of_net_composite_reduction": -16.337210349486547,
+          "accuracy_change_percentage_points": -27.5146484375
+        }
+      }
+    },
+    {
+      "comparison": "recursive winner versus rl48 winner",
+      "old_program": "rl_0002",
+      "new_program": "Nonlinear contextual keys",
+      "old_score": 0.6160258999688697,
+      "new_score": 0.3024606889142812,
+      "net_composite_reduction": 0.3135652110545885,
+      "parts": {
+        "lm": {
+          "old_loss": 2.547629177570343,
+          "new_loss": 2.542492389678955,
+          "loss_reduction_nats": 0.0051367878913879395,
+          "composite_reduction_contribution": 0.00023158807553137048,
+          "percent_of_net_composite_reduction": 0.07385643157048229,
+          "accuracy_change_percentage_points": 1.123046875
+        },
+        "recall": {
+          "old_loss": 2.7990946769714355,
+          "new_loss": 0.022033296059817076,
+          "loss_reduction_nats": 2.7770613809116185,
+          "composite_reduction_contribution": 0.25040329265534056,
+          "percent_of_net_composite_reduction": 79.85684757986367,
+          "accuracy_change_percentage_points": 92.1875
+        },
+        "copy": {
+          "old_loss": 2.075111448764801,
+          "new_loss": 1.0148072093725204,
+          "loss_reduction_nats": 1.0603042393922806,
+          "composite_reduction_contribution": 0.09560597925029922,
+          "percent_of_net_composite_reduction": 30.489982906188914,
+          "accuracy_change_percentage_points": 39.84375
+        },
+        "count": {
+          "old_loss": 0.68392513692379,
+          "new_loss": 1.0463096797466278,
+          "loss_reduction_nats": -0.36238454282283783,
+          "composite_reduction_contribution": -0.032675648926582646,
+          "percent_of_net_composite_reduction": -10.420686917623062,
+          "accuracy_change_percentage_points": -22.36328125
+        }
+      }
+    },
+    {
+      "comparison": "zero-shot winner versus random48 winner",
+      "old_program": "random_0032",
+      "new_program": "Previous-key current-value attention",
+      "old_score": 0.6401189132506501,
+      "new_score": 0.3845872880260387,
+      "net_composite_reduction": 0.25553162522461137,
+      "parts": {
+        "lm": {
+          "old_loss": 2.424143373966217,
+          "new_loss": 2.5214229226112366,
+          "loss_reduction_nats": -0.09727954864501953,
+          "composite_reduction_contribution": -0.004385772575315199,
+          "percent_of_net_composite_reduction": -1.716332595411672,
+          "accuracy_change_percentage_points": -3.466796875
+        },
+        "recall": {
+          "old_loss": 2.752011299133301,
+          "new_loss": 0.011255844496190548,
+          "loss_reduction_nats": 2.7407554546371102,
+          "composite_reduction_contribution": 0.24712964391839595,
+          "percent_of_net_composite_reduction": 96.71196029108721,
+          "accuracy_change_percentage_points": 88.0859375
+        },
+        "copy": {
+          "old_loss": 1.5314866304397583,
+          "new_loss": 1.8899839520454407,
+          "loss_reduction_nats": -0.3584973216056824,
+          "composite_reduction_contribution": -0.03232514425328086,
+          "percent_of_net_composite_reduction": -12.650154056221877,
+          "accuracy_change_percentage_points": -5.859375
+        },
+        "count": {
+          "old_loss": 1.6035763025283813,
+          "new_loss": 1.1032582521438599,
+          "loss_reduction_nats": 0.5003180503845215,
+          "composite_reduction_contribution": 0.04511289813481148,
+          "percent_of_net_composite_reduction": 17.654526360546335,
+          "accuracy_change_percentage_points": 13.3056640625
+        }
+      }
+    },
+    {
+      "comparison": "recursive winner versus random48 winner",
+      "old_program": "random_0032",
+      "new_program": "Nonlinear contextual keys",
+      "old_score": 0.6401189132506501,
+      "new_score": 0.3024606889142812,
+      "net_composite_reduction": 0.3376582243363689,
+      "parts": {
+        "lm": {
+          "old_loss": 2.424143373966217,
+          "new_loss": 2.542492389678955,
+          "loss_reduction_nats": -0.11834901571273804,
+          "composite_reduction_contribution": -0.005335673064464287,
+          "percent_of_net_composite_reduction": -1.5801993494904445,
+          "accuracy_change_percentage_points": -2.978515625
+        },
+        "recall": {
+          "old_loss": 2.752011299133301,
+          "new_loss": 0.022033296059817076,
+          "loss_reduction_nats": 2.7299780030734837,
+          "composite_reduction_contribution": 0.2461578579231294,
+          "percent_of_net_composite_reduction": 72.90148445426624,
+          "accuracy_change_percentage_points": 88.0859375
+        },
+        "copy": {
+          "old_loss": 1.5314866304397583,
+          "new_loss": 1.0148072093725204,
+          "loss_reduction_nats": 0.5166794210672379,
+          "composite_reduction_contribution": 0.04658817740644279,
+          "percent_of_net_composite_reduction": 13.797436001449949,
+          "accuracy_change_percentage_points": 19.7265625
+        },
+        "count": {
+          "old_loss": 1.6035763025283813,
+          "new_loss": 1.0463096797466278,
+          "loss_reduction_nats": 0.5572666227817535,
+          "composite_reduction_contribution": 0.05024786207126103,
+          "percent_of_net_composite_reduction": 14.881278893774267,
+          "accuracy_change_percentage_points": 18.45703125
+        }
+      }
+    }
+  ],
+  "conclusions": [
+    "All six winners use known mechanisms or local recombinations; exact-program novelty is not established.",
+    "Zero-shot winner explicitly builds a previous-token key/current-token value association matching the recall format.",
+    "Recursive nonlinear contextual keys improve the net proxy composite by 0.0821266 over the zero-shot winner; selective-copy loss accounts for 96.0874% of that net improvement and counting for 6.2525%, offset by slightly worse LM and recall loss.",
+    "Both winners reach 100% proxy recall accuracy, so the overall composite remains unsaturated but its recall component saturates.",
+    "The nonlinear-key winner has slightly worse proxy LM loss than zero-shot (2.5424924 versus 2.5214229); this is not evidence of an LM-quality improvement.",
+    "Differences are between jointly trained candidate models with width changes, not controlled one-operation ablations."
+  ]
+}

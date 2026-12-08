@@ -1,0 +1,1112 @@
+[
+  {
+    "proposal": {
+      "name": "Context keys with prefix statistics",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "cummean",
+          9,
+          -1
+        ],
+        [
+          "add",
+          10,
+          11
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Primer (So et al., 2021) and Average Attention Network (Zhang et al., 2018); simplified hybrid.",
+      "rationale": "Combines the best measured key construction with prefix statistics targeting counting. Omits the output projection to fit both branches."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 94784,
+    "width": 56,
+    "score": 0.3488126693956675,
+    "metrics": {
+      "lm_loss": 2.5564953088760376,
+      "lm_accuracy": 0.266845703125,
+      "recall_loss": 0.045089025516062975,
+      "recall_accuracy": 0.998046875,
+      "copy_loss": 1.060465544462204,
+      "copy_accuracy": 0.693359375,
+      "count_loss": 1.4846540689468384,
+      "count_accuracy": 0.402099609375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.731993792999958,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Shared contextual QKV stem",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "add",
+          0,
+          2
+        ],
+        [
+          "lin",
+          3,
+          -1
+        ],
+        [
+          "lin",
+          3,
+          -1
+        ],
+        [
+          "score",
+          4,
+          5
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          3,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "lin",
+          10,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Primer (So et al., 2021); here a shared full-matrix causal convolution precedes all attention projections.",
+      "rationale": "Exposes adjacent-token context to queries, keys, and values, seeking better local language modeling and marker recognition while retaining content retrieval."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 90216,
+    "width": 52,
+    "score": 0.5968619040863594,
+    "metrics": {
+      "lm_loss": 2.378471076488495,
+      "lm_accuracy": 0.316650390625,
+      "recall_loss": 2.769154191017151,
+      "recall_accuracy": 0.087890625,
+      "copy_loss": 1.4511844515800476,
+      "copy_accuracy": 0.541015625,
+      "count_loss": 1.2098361551761627,
+      "count_accuracy": 0.5380859375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.650623684999971,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Marker-gated predecessor keys",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "sigmoid",
+          3,
+          -1
+        ],
+        [
+          "mul",
+          2,
+          4
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          6,
+          5
+        ],
+        [
+          "exp",
+          7,
+          -1
+        ],
+        [
+          "norm",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Induction-head mechanism (Olsson et al., 2022) with GLU-style gating (Dauphin et al., 2017).",
+      "rationale": "Lets the current token gate its predecessor's key channels. Tests multiplicative marker conditioning against the successful additive contextual keys."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 90216,
+    "width": 52,
+    "score": 0.41279407735850565,
+    "metrics": {
+      "lm_loss": 2.546938717365265,
+      "lm_accuracy": 0.27001953125,
+      "recall_loss": 0.21840202063322067,
+      "recall_accuracy": 0.939453125,
+      "copy_loss": 1.5283529460430145,
+      "copy_accuracy": 0.578125,
+      "count_loss": 1.5578084886074066,
+      "count_accuracy": 0.33837890625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.984555838999995,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Nonlinear prefix and retrieval values",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "relu",
+          7,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          8
+        ],
+        [
+          "cummean",
+          8,
+          -1
+        ],
+        [
+          "add",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Induction heads combined with causal Deep Sets pooling (Zaheer et al., 2017).",
+      "rationale": "Averages nonlinear token features instead of linear values, allowing prefix statistics to represent learned event frequencies while preserving shifted retrieval."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 94784,
+    "width": 56,
+    "score": 0.44206540772487357,
+    "metrics": {
+      "lm_loss": 2.558305263519287,
+      "lm_accuracy": 0.260498046875,
+      "recall_loss": 0.05071840528398752,
+      "recall_accuracy": 0.98828125,
+      "copy_loss": 2.1700287461280823,
+      "copy_accuracy": 0.314453125,
+      "count_loss": 1.4027624726295471,
+      "count_accuracy": 0.420654296875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.712901456999987,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Selective prefix side memory",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          7
+        ],
+        [
+          "sigmoid",
+          1,
+          -1
+        ],
+        [
+          "mul",
+          9,
+          7
+        ],
+        [
+          "cummean",
+          10,
+          -1
+        ],
+        [
+          "add",
+          8,
+          11
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Induction heads with a gated Average Attention Network branch; exact combination unknown, not evidence of novelty.",
+      "rationale": "Keeps retrieval values ungated but selectively accumulates prefix features. Sharing the key projection with the write gate limits parameter cost."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98056,
+    "width": 60,
+    "score": 0.3391495616797565,
+    "metrics": {
+      "lm_loss": 2.511907398700714,
+      "lm_accuracy": 0.282470703125,
+      "recall_loss": 0.00898772373329848,
+      "recall_accuracy": 1.0,
+      "copy_loss": 1.5322976410388947,
+      "copy_accuracy": 0.533203125,
+      "count_loss": 0.9640499353408813,
+      "count_accuracy": 0.621826171875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.423950372000036,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Query-gated retrieval output",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          7
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "sigmoid",
+          9,
+          -1
+        ],
+        [
+          "mul",
+          8,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Gated Attention Unit in FLASH (Hua et al., 2022), adapted to shifted-key softmax attention.",
+      "rationale": "Makes the read gate depend on the destination token, testing whether retrieval should contribute differently during queries, copying, and ordinary language."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 90216,
+    "width": 52,
+    "score": 0.3809059576902841,
+    "metrics": {
+      "lm_loss": 2.534709930419922,
+      "lm_accuracy": 0.2744140625,
+      "recall_loss": 0.02032402018085122,
+      "recall_accuracy": 1.0,
+      "copy_loss": 2.164089560508728,
+      "copy_accuracy": 0.32421875,
+      "count_loss": 0.7726137042045593,
+      "count_accuracy": 0.688720703125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.932478974000048,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Squared contextual kernel",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "square",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "lin",
+          10,
+          -1
+        ]
+      ],
+      "heads": 1,
+      "nearest_design": "Polynomial-kernel attention within the Linear Transformer family (Katharopoulos et al., 2020), evaluated with explicit pair matrices.",
+      "rationale": "Combines contextual keys with a squared signed-dot kernel and a larger single-head matching space. Opposite-sign matches may introduce interference."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 90216,
+    "width": 52,
+    "score": 0.7084134818822477,
+    "metrics": {
+      "lm_loss": 2.5827172994613647,
+      "lm_accuracy": 0.25244140625,
+      "recall_loss": 2.7740309834480286,
+      "recall_accuracy": 0.09375,
+      "copy_loss": 2.3159525990486145,
+      "copy_accuracy": 0.271484375,
+      "count_loss": 1.4752146899700165,
+      "count_accuracy": 0.392578125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.037831331999996,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Unnormalized sigmoid association",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "sigmoid",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          5,
+          6
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Sigmoid attention (Ramapuram et al., 2024), with shifted keys and without a prescribed sequence-length bias.",
+      "rationale": "Independent pair gates retain evidence multiplicity that row normalization removes. Tests counting benefits against distractor accumulation and length-dependent magnitude."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 94784,
+    "width": 56,
+    "score": 0.6002667171806713,
+    "metrics": {
+      "lm_loss": 2.588991343975067,
+      "lm_accuracy": 0.252685546875,
+      "recall_loss": 2.7321455478668213,
+      "recall_accuracy": 0.1328125,
+      "copy_loss": 1.6126219630241394,
+      "copy_accuracy": 0.470703125,
+      "count_loss": 1.017907738685608,
+      "count_accuracy": 0.593994140625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 7.153813428000035,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Attention-selected prefix contrast",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "sub",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Transformer attention combined with Average Attention Network prefix summaries; exact contrast construction unknown, not evidence of novelty.",
+      "rationale": "Subtracts a retrieved historical prefix mean from the current prefix mean, exposing changes since attended markers. This is a contrast, not an exact interval sum."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 94784,
+    "width": 56,
+    "score": 0.7223770838349562,
+    "metrics": {
+      "lm_loss": 2.581590473651886,
+      "lm_accuracy": 0.253662109375,
+      "recall_loss": 2.780712902545929,
+      "recall_accuracy": 0.072265625,
+      "copy_loss": 2.707211971282959,
+      "copy_accuracy": 0.08203125,
+      "count_loss": 1.2326981127262115,
+      "count_accuracy": 0.531494140625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.746773173999998,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Context keys with adjacent-pair values",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "add",
+          0,
+          1
+        ],
+        [
+          "lin",
+          9,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Primer (So et al., 2021); contextual keys plus a tied two-tap value convolution.",
+      "rationale": "Stores each token together with its predecessor so retrieved values carry marker and bigram context. Tests richer values without another learned temporal map."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 90216,
+    "width": 52,
+    "score": 0.588300666845445,
+    "metrics": {
+      "lm_loss": 2.492512881755829,
+      "lm_accuracy": 0.284912109375,
+      "recall_loss": 2.77849143743515,
+      "recall_accuracy": 0.068359375,
+      "copy_loss": 1.1668835580348969,
+      "copy_accuracy": 0.615234375,
+      "count_loss": 1.3328317403793335,
+      "count_accuracy": 0.46728515625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.807752892999986,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Shifted retrieval with recent memory",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          5,
+          -1
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          4
+        ],
+        [
+          "decay",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          9,
+          -1
+        ],
+        [
+          "add",
+          8,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "MEGA (Ma et al., 2023), simplified to parallel fixed-decay memory and induction-style attention.",
+      "rationale": "Combines successful shifted recall with normalized recent-history features. Tests whether the decay branch's language and copying benefits survive corrected retrieval alignment."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 94784,
+    "width": 56,
+    "score": 0.4078219694037485,
+    "metrics": {
+      "lm_loss": 2.4888649582862854,
+      "lm_accuracy": 0.286376953125,
+      "recall_loss": 0.03741411678493023,
+      "recall_accuracy": 1.0,
+      "copy_loss": 1.8269485831260681,
+      "copy_accuracy": 0.388671875,
+      "count_loss": 1.4140951931476593,
+      "count_accuracy": 0.415283203125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.707948162999969,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Local nonlinear features with selective pooling",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "relu",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "sigmoid",
+          6,
+          -1
+        ],
+        [
+          "mul",
+          5,
+          7
+        ],
+        [
+          "cummean",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          9,
+          -1
+        ],
+        [
+          "lin",
+          5,
+          -1
+        ],
+        [
+          "add",
+          10,
+          11
+        ]
+      ],
+      "heads": 1,
+      "nearest_design": "Gated convolutional language models (Dauphin et al., 2017) combined with Average Attention Network pooling.",
+      "rationale": "A retrieval-free control combining strong local features with selectively pooled prefix events. Targets language and counting; associative recall remains the principal limitation."
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 90216,
+    "width": 52,
+    "score": 0.716433546152704,
+    "metrics": {
+      "lm_loss": 2.200731575489044,
+      "lm_accuracy": 0.367919921875,
+      "recall_loss": 2.776111364364624,
+      "recall_accuracy": 0.080078125,
+      "copy_loss": 2.7116687297821045,
+      "copy_accuracy": 0.099609375,
+      "count_loss": 1.3573563992977142,
+      "count_accuracy": 0.395263671875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 6.466529111999989,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  }
+]

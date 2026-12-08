@@ -1,0 +1,33 @@
+{
+  "E": 48,
+  "extended_E": 960,
+  "recursive_rounds": 4,
+  "per_round": 12,
+  "proxy_steps": 1200,
+  "proxy_budget": 100000,
+  "proxy_layers": 2,
+  "seed": 0,
+  "batch": 16,
+  "seq": 64,
+  "rate": 0.00058596,
+  "call_timeout": 900,
+  "startup_timeout": 60,
+  "total_cap": 25,
+  "scale_budgets": [
+    1000000,
+    10000000
+  ],
+  "scale_layers": [
+    4,
+    6
+  ],
+  "scale_steps": 2400,
+  "scale_batch": 16,
+  "scale_seq": 128,
+  "validation_seeds": [
+    101,
+    202,
+    303
+  ],
+  "ranking": "lower normalized loss better"
+}

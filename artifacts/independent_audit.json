@@ -1,0 +1,67 @@
+{
+  "status": "PASS_PRIMARY_OPTIONAL_BLOCKED",
+  "checks": {
+    "assertions": 56721,
+    "stopped_owned_apps": 9,
+    "astra_zero_unique_architectures": 48,
+    "records": 2243,
+    "astra_recursive_unique_architectures": 48,
+    "rl_48_unique_architectures": 46,
+    "rl_960_unique_architectures": 736,
+    "random_48_unique_architectures": 48,
+    "random_960_unique_architectures": 852,
+    "hand_unique_architectures": 6,
+    "posthoc_records": 12,
+    "supplemental_scale_records": 14,
+    "diagnostic_new_runs": 13,
+    "proposer_calls": 5,
+    "legacy_960_second_caps": 9
+  },
+  "errors": [],
+  "missing": [],
+  "warnings": [
+    "Optional posthoc QKVO controls checked separately; primary six-hand-baseline selection remains unchanged.",
+    "Supplemental scales cover every frozen third candidate after observing fresh-seed instability; these are posthoc results, separate from primary top2 transfer.",
+    "Optional A100 diagnostics blocked:13 of20 runs recorded; two seed606 results and all five lower-LR runs are absent. Only available subsets are validated; original L40S404 remains a separate reference.",
+    "Recursive winner A100 replication was not launched:all three optional runs are absent. Only selection and the original L40S404 reference are verified; no replication success is claimed.",
+    "Included extra legacy scaledown allowance $0.01054728 for 9 calls capped at960 rather than962 seconds; corrected total bound $23.54367315.",
+    "3 historical cloud calls were canceled for repair; each remains charged at its full reserved cap in the ledger.",
+    "Repair receipt exists at artifacts/repair_note.json; review it for interruption reason, source changes, and resume provenance.",
+    "4 L40S calls were canceled after provider capacity blockage and retain full-cap accounting; A100 fallback receipt is artifacts/capacity_fallback.json."
+  ],
+  "optional_missing_architecture_keys": {
+    "diagnostic seed606": [
+      "[[[\"cummean\", 0, -1], [\"norm\", 1, -1], [\"square\", 2, -1]], 1]",
+      "[[[\"lin\", 0, -1], [\"lin\", 0, -1], [\"lin\", 0, -1], [\"score\", 1, 2], [\"exp\", 4, -1], [\"norm\", 5, -1], [\"apply\", 6, 3], [\"lin\", 7, -1]], 4]"
+    ],
+    "diagnostic lowerLR": [
+      "[[[\"shift\", 0, -1], [\"lin\", 0, -1], [\"lin\", 1, -1], [\"lin\", 0, -1], [\"score\", 2, 3], [\"exp\", 5, -1], [\"norm\", 6, -1], [\"apply\", 7, 4], [\"lin\", 8, -1]], 4]",
+      "[[[\"shift\", 0, -1], [\"lin\", 1, -1], [\"lin\", 0, -1], [\"add\", 2, 3], [\"relu\", 4, -1], [\"lin\", 0, -1], [\"score\", 6, 5], [\"exp\", 7, -1], [\"norm\", 8, -1], [\"lin\", 0, -1], [\"apply\", 9, 10], [\"lin\", 11, -1]], 4]",
+      "[[[\"lin\", 0, -1], [\"mul\", 0, 1], [\"cummean\", 2, -1]], 1]",
+      "[[[\"cummean\", 0, -1], [\"norm\", 1, -1], [\"square\", 2, -1]], 1]",
+      "[[[\"lin\", 0, -1], [\"lin\", 0, -1], [\"lin\", 0, -1], [\"score\", 1, 2], [\"exp\", 4, -1], [\"norm\", 5, -1], [\"apply\", 6, 3], [\"lin\", 7, -1]], 4]"
+    ],
+    "recursive replication seed404": [
+      "[[[\"lin\", 0, -1], [\"shift\", 1, -1], [\"lin\", 0, -1], [\"score\", 3, 2], [\"exp\", 4, -1], [\"norm\", 5, -1], [\"lin\", 0, -1], [\"apply\", 6, 7], [\"mul\", 2, 7], [\"cummean\", 9, -1], [\"mul\", 10, 3], [\"add\", 8, 11]], 4]"
+    ],
+    "recursive replication seed505": [
+      "[[[\"lin\", 0, -1], [\"shift\", 1, -1], [\"lin\", 0, -1], [\"score\", 3, 2], [\"exp\", 4, -1], [\"norm\", 5, -1], [\"lin\", 0, -1], [\"apply\", 6, 7], [\"mul\", 2, 7], [\"cummean\", 9, -1], [\"mul\", 10, 3], [\"add\", 8, 11]], 4]"
+    ],
+    "recursive replication seed606": [
+      "[[[\"lin\", 0, -1], [\"shift\", 1, -1], [\"lin\", 0, -1], [\"score\", 3, 2], [\"exp\", 4, -1], [\"norm\", 5, -1], [\"lin\", 0, -1], [\"apply\", 6, 7], [\"mul\", 2, 7], [\"cummean\", 9, -1], [\"mul\", 10, 3], [\"add\", 8, 11]], 4]"
+    ]
+  },
+  "current_source_sha256": {
+    "engine.py": "21993ba28429b71aa55893d0b297fbae95e222bb2d96e88ec927589b7cef7773",
+    "harness.py": "a733c5099081b02dcbafa2c3ef2aea03d32c234d54196e6bfcbddf9b2f04de40",
+    "cloud.py": "3c0594197e44cd5085bacb68626a0312901bc555f7c1bd529e7b5391665f9a3e",
+    "run_experiment.py": "9b5cda4edf084827b35eed1be02bd2330eadcff48c6a4f23360191e5505b8d35",
+    "input.txt": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed"
+  },
+  "limitations": [
+    "Checks recorded fields and source logic, not actual optimizer update traces.",
+    "Ledger is a conservative reservation estimate, not provider billing.",
+    "JSON events establish no observed tools; they do not independently authenticate model routing.",
+    "Current source hashes are not a historical cloud image attestation."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "decisions_checked": 1920,
+  "policy_updates": 40,
+  "mismatches": [],
+  "seconds": 9.8779137134552,
+  "scope": "Controller replay only; no candidate-model training or scoring"
+}

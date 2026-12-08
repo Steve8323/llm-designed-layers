@@ -1,0 +1,443 @@
+[
+  {
+    "learning_rate": 0.001,
+    "proposal": {
+      "name": "Previous-key current-value attention",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          3
+        ],
+        [
+          "exp",
+          5,
+          -1
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          4
+        ],
+        [
+          "lin",
+          8,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Induction-head mechanism described by Olsson et al. (2022), with explicit shifted keys.",
+      "rationale": "Directly aligns a preceding key token with its following value, matching associative-pair structure."
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9833968,
+    "width": 444,
+    "score": 0.6099647684982769,
+    "metrics": {
+      "lm_loss": 2.6628459095954895,
+      "lm_accuracy": 0.24090576171875,
+      "recall_loss": 0.05368406348861754,
+      "recall_accuracy": 0.990234375,
+      "copy_loss": 2.8129961490631104,
+      "copy_accuracy": 0.064453125,
+      "count_loss": 2.5666225850582123,
+      "count_accuracy": 0.12408447265625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 52.16892787700001,
+    "train_tokens": 4915200,
+    "device": "NVIDIA A100-SXM4-40GB"
+  },
+  {
+    "learning_rate": 0.001,
+    "proposal": {
+      "name": "Nonlinear contextual keys",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "relu",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          6,
+          5
+        ],
+        [
+          "exp",
+          7,
+          -1
+        ],
+        [
+          "norm",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Primer (So et al., 2021), loosely related through temporal attention projections; here keys use a nonlinear full-matrix two-tap convolution.",
+      "rationale": "Adds nonlinear adjacent-token features to the best measured architecture, allowing marker-token interactions beyond additive key evidence."
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9879496,
+    "width": 420,
+    "score": 0.33631574719890706,
+    "metrics": {
+      "lm_loss": 2.3215897977352142,
+      "lm_accuracy": 0.3238525390625,
+      "recall_loss": 0.007684543670620769,
+      "recall_accuracy": 0.9990234375,
+      "copy_loss": 1.0823359191417694,
+      "copy_accuracy": 0.716796875,
+      "count_loss": 1.4790456295013428,
+      "count_accuracy": 0.373291015625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 55.381014377,
+    "train_tokens": 4915200,
+    "device": "NVIDIA A100-SXM4-40GB"
+  },
+  {
+    "learning_rate": 0.001,
+    "proposal": {
+      "program": [
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          0,
+          3
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "mul",
+          3,
+          4
+        ],
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          6,
+          6
+        ],
+        [
+          "sigmoid",
+          3,
+          -1
+        ],
+        [
+          "relu",
+          3,
+          -1
+        ],
+        [
+          "sigmoid",
+          6,
+          -1
+        ],
+        [
+          "cummean",
+          4,
+          -1
+        ]
+      ],
+      "heads": 1,
+      "name": "rl_0002"
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9866336,
+    "width": 560,
+    "score": 0.4089798454558631,
+    "metrics": {
+      "lm_loss": 2.2450627982616425,
+      "lm_accuracy": 0.3431396484375,
+      "recall_loss": 2.545810878276825,
+      "recall_accuracy": 0.1484375,
+      "copy_loss": 0.5995345562696457,
+      "copy_accuracy": 0.7724609375,
+      "count_loss": 0.26785479485988617,
+      "count_accuracy": 0.90667724609375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 28.826175562000003,
+    "train_tokens": 4915200,
+    "device": "NVIDIA A100-SXM4-40GB"
+  },
+  {
+    "learning_rate": 0.001,
+    "proposal": {
+      "program": [
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "sigmoid",
+          0,
+          -1
+        ],
+        [
+          "square",
+          1,
+          -1
+        ],
+        [
+          "decay",
+          1,
+          -1
+        ],
+        [
+          "square",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          6,
+          -1
+        ],
+        [
+          "sigmoid",
+          5,
+          -1
+        ],
+        [
+          "relu",
+          7,
+          -1
+        ],
+        [
+          "square",
+          5,
+          -1
+        ],
+        [
+          "square",
+          2,
+          -1
+        ]
+      ],
+      "heads": 1,
+      "name": "random_0617"
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9975408,
+    "width": 628,
+    "score": 0.5175837106518665,
+    "metrics": {
+      "lm_loss": 2.3950178623199463,
+      "lm_accuracy": 0.29425048828125,
+      "recall_loss": 2.559854418039322,
+      "recall_accuracy": 0.1494140625,
+      "copy_loss": 1.7864237427711487,
+      "copy_accuracy": 0.34375,
+      "count_loss": 0.19639994390308857,
+      "count_accuracy": 0.930908203125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 27.68127642899998,
+    "train_tokens": 4915200,
+    "device": "NVIDIA A100-SXM4-40GB"
+  },
+  {
+    "learning_rate": 0.001,
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "name": "standard_softmax_4h",
+      "nearest_design": "Vaswani et al. Transformer Q/K/V/output projections",
+      "rationale": "Posthoc conventional softmax control; fixed parameter cap"
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9833968,
+    "width": 444,
+    "score": 0.761791139322103,
+    "metrics": {
+      "lm_loss": 2.5944171845912933,
+      "lm_accuracy": 0.251708984375,
+      "recall_loss": 2.8094288408756256,
+      "recall_accuracy": 0.0546875,
+      "copy_loss": 1.8018574118614197,
+      "copy_accuracy": 0.4912109375,
+      "count_loss": 2.5400392413139343,
+      "count_accuracy": 0.13525390625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 46.65119021700002,
+    "train_tokens": 4915200,
+    "device": "NVIDIA A100-SXM4-40GB"
+  }
+]

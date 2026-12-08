@@ -1,0 +1,9 @@
+{
+  "requested_brief": "complete",
+  "optional_final_diagnostics": "blocked_workspace_disabled",
+  "audit": "PASS_PRIMARY_OPTIONAL_BLOCKED",
+  "no_active_task_owned_apps": true,
+  "no_automatic_retry": true,
+  "memory_updated": "~/.agents/memory/project_primnas.md",
+  "codex_memory_note": "~/.codex/memories/extensions/ad_hoc/notes/2026-11-15T192709Z-primnas-astra-architecture.md"
+}

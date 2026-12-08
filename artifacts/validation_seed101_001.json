@@ -1,0 +1,654 @@
+[
+  {
+    "proposal": {
+      "name": "Sigmoid accumulation attention",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "sigmoid",
+          4,
+          -1
+        ],
+        [
+          "apply",
+          5,
+          3
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Sigmoid Attention (Ramapuram et al., 2024), with output normalization and no explicit length bias.",
+      "rationale": "Independent pair gates allow several relevant positions to contribute without softmax competition."
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 94784,
+    "width": 56,
+    "score": 0.5406528727520967,
+    "metrics": {
+      "lm_loss": 2.5406144857406616,
+      "lm_accuracy": 0.264892578125,
+      "recall_loss": 2.7000748217105865,
+      "recall_accuracy": 0.1181640625,
+      "copy_loss": 1.1335608661174774,
+      "copy_accuracy": 0.59375,
+      "count_loss": 0.8920892998576164,
+      "count_accuracy": 0.677978515625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.948280333,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Normalized query-key attention",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          3,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          5
+        ],
+        [
+          "lin",
+          9,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "QKNorm (Henry et al., 2020); uses layer normalization rather than its L2 normalization.",
+      "rationale": "Controls query/key magnitude before matching, potentially improving training consistency across model sizes."
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 94784,
+    "width": 56,
+    "score": 0.5454131718118344,
+    "metrics": {
+      "lm_loss": 2.525823175907135,
+      "lm_accuracy": 0.2728271484375,
+      "recall_loss": 2.81022247672081,
+      "recall_accuracy": 0.060546875,
+      "copy_loss": 1.0507798939943314,
+      "copy_accuracy": 0.62890625,
+      "count_loss": 0.9249116778373718,
+      "count_accuracy": 0.662841796875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.176859363,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Nonlinear contextual keys",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "relu",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          6,
+          5
+        ],
+        [
+          "exp",
+          7,
+          -1
+        ],
+        [
+          "norm",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Primer (So et al., 2021), loosely related through temporal attention projections; here keys use a nonlinear full-matrix two-tap convolution.",
+      "rationale": "Adds nonlinear adjacent-token features to the best measured architecture, allowing marker-token interactions beyond additive key evidence."
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 90216,
+    "width": 52,
+    "score": 0.35273181000154125,
+    "metrics": {
+      "lm_loss": 2.5022041499614716,
+      "lm_accuracy": 0.2734375,
+      "recall_loss": 0.5882729850709438,
+      "recall_accuracy": 0.8564453125,
+      "copy_loss": 1.1020407229661942,
+      "copy_accuracy": 0.6728515625,
+      "count_loss": 0.9705051705241203,
+      "count_accuracy": 0.635498046875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.777730131000002,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Convolutional context keys",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "lin",
+          10,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Primer (So et al., 2021), loosely related through causal convolution in attention projections; here only keys use a full-matrix two-tap convolution.",
+      "rationale": "Lets each key encode its current token and predecessor with independent maps, allowing learned alignment instead of committing every head to shifted keys."
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 90216,
+    "width": 52,
+    "score": 0.3546412225258781,
+    "metrics": {
+      "lm_loss": 2.492261976003647,
+      "lm_accuracy": 0.279296875,
+      "recall_loss": 0.04331761971116066,
+      "recall_accuracy": 0.9970703125,
+      "copy_loss": 1.0615383610129356,
+      "copy_accuracy": 0.6787109375,
+      "count_loss": 1.582110047340393,
+      "count_accuracy": 0.357666015625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.740500668,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Shifted attention with diagonal side memory",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          7
+        ],
+        [
+          "mul",
+          2,
+          7
+        ],
+        [
+          "cummean",
+          9,
+          -1
+        ],
+        [
+          "mul",
+          10,
+          3
+        ],
+        [
+          "add",
+          8,
+          11
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Induction-head attention combined with diagonal fast-weight memory, related to Ba et al. (2016).",
+      "rationale": "Keeps precise retrieval while adding a query-dependent prefix association summary. Tests diagonal memory as complementary statistics rather than a replacement for attention."
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98056,
+    "width": 60,
+    "score": 0.3375514812215085,
+    "metrics": {
+      "lm_loss": 2.5095841884613037,
+      "lm_accuracy": 0.2724609375,
+      "recall_loss": 0.018074337858706713,
+      "recall_accuracy": 0.9970703125,
+      "copy_loss": 1.7915627360343933,
+      "copy_accuracy": 0.455078125,
+      "count_loss": 0.6791365519165993,
+      "count_accuracy": 0.7486572265625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 8.585850818999994,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ]
+      ],
+      "heads": 4,
+      "name": "softmax_4h",
+      "nearest_design": "softmax_4h"
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98056,
+    "width": 60,
+    "score": 0.5538486064308716,
+    "metrics": {
+      "lm_loss": 2.5469263792037964,
+      "lm_accuracy": 0.261962890625,
+      "recall_loss": 2.805741101503372,
+      "recall_accuracy": 0.060546875,
+      "copy_loss": 1.0322904884815216,
+      "copy_accuracy": 0.6181640625,
+      "count_loss": 1.0308828204870224,
+      "count_accuracy": 0.6119384765625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 7.563313844000007,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ]
+      ],
+      "heads": 1,
+      "name": "softmax_1h",
+      "nearest_design": "softmax_1h"
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98056,
+    "width": 60,
+    "score": 0.5783800558906652,
+    "metrics": {
+      "lm_loss": 2.546767294406891,
+      "lm_accuracy": 0.2657470703125,
+      "recall_loss": 2.8119195103645325,
+      "recall_accuracy": 0.0732421875,
+      "copy_loss": 1.1990549266338348,
+      "copy_accuracy": 0.6279296875,
+      "count_loss": 1.1300819963216782,
+      "count_accuracy": 0.5408935546875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 7.247561306999998,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "relu",
+          1,
+          -1
+        ],
+        [
+          "relu",
+          2,
+          -1
+        ],
+        [
+          "score",
+          4,
+          5
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          3
+        ]
+      ],
+      "heads": 4,
+      "name": "linear_relu",
+      "nearest_design": "linear_relu"
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98056,
+    "width": 60,
+    "score": 0.5609312779191857,
+    "metrics": {
+      "lm_loss": 2.5412315130233765,
+      "lm_accuracy": 0.265625,
+      "recall_loss": 2.8315451443195343,
+      "recall_accuracy": 0.0478515625,
+      "copy_loss": 1.1648764163255692,
+      "copy_accuracy": 0.5986328125,
+      "count_loss": 0.9538896232843399,
+      "count_accuracy": 0.6656494140625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 6.878311277999998,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  }
+]

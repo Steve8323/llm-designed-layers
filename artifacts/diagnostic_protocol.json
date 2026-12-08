@@ -1,0 +1,23 @@
+{
+  "reason": "Large attention-model regressions motivate bounded seed and shared learning-rate sensitivity, not replacement of primary results",
+  "time": 1794768992.480908,
+  "representatives": [
+    "astra_zero top1",
+    "astra_recursive top1",
+    "rl_960 top1",
+    "random_960 top1",
+    "standard_softmax_4h"
+  ],
+  "extra_seeds": [
+    505,
+    606
+  ],
+  "lower_lr_seed": 404,
+  "lower_lr": 0.0003,
+  "original_lr": 0.001,
+  "budget": 10000000,
+  "steps": 2400,
+  "primary_harness_sha256": "399967ce286386a0500f101250a77bf8df508ce2bd7e12d61cbda8ec8fe6b2bb",
+  "extended_harness_sha256": "a733c5099081b02dcbafa2c3ef2aea03d32c234d54196e6bfcbddf9b2f04de40",
+  "default_behavior_unchanged": true
+}

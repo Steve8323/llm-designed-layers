@@ -1,0 +1,182 @@
+[
+  {
+    "proposal": {
+      "name": "Normalized query-key attention",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          3,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          5
+        ],
+        [
+          "lin",
+          9,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "QKNorm (Henry et al., 2020); uses layer normalization rather than its L2 normalization.",
+      "rationale": "Controls query/key magnitude before matching, potentially improving training consistency across model sizes."
+    },
+    "seed": 404,
+    "budget": 1000000,
+    "layers": 4,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 994424,
+    "width": 164,
+    "score": 0.4739230264631092,
+    "metrics": {
+      "lm_loss": 2.337766796350479,
+      "lm_accuracy": 0.31494140625,
+      "recall_loss": 2.6148230731487274,
+      "recall_accuracy": 0.1298828125,
+      "copy_loss": 0.5109446868300438,
+      "copy_accuracy": 0.814453125,
+      "count_loss": 0.9613233953714371,
+      "count_accuracy": 0.63067626953125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 22.730052667,
+    "train_tokens": 4915200,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "name": "Shifted attention with diagonal side memory",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          7
+        ],
+        [
+          "mul",
+          2,
+          7
+        ],
+        [
+          "cummean",
+          9,
+          -1
+        ],
+        [
+          "mul",
+          10,
+          3
+        ],
+        [
+          "add",
+          8,
+          11
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Induction-head attention combined with diagonal fast-weight memory, related to Ba et al. (2016).",
+      "rationale": "Keeps precise retrieval while adding a query-dependent prefix association summary. Tests diagonal memory as complementary statistics rather than a replacement for attention."
+    },
+    "seed": 404,
+    "budget": 1000000,
+    "layers": 4,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 967928,
+    "width": 172,
+    "score": 0.22199129377659527,
+    "metrics": {
+      "lm_loss": 2.2157720923423767,
+      "lm_accuracy": 0.35650634765625,
+      "recall_loss": 0.012016258871881291,
+      "recall_accuracy": 0.99609375,
+      "copy_loss": 0.2743445038795471,
+      "copy_accuracy": 0.9287109375,
+      "count_loss": 1.0677154213190079,
+      "count_accuracy": 0.47894287109375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 21.636514891999997,
+    "train_tokens": 4915200,
+    "device": "NVIDIA L40S"
+  }
+]

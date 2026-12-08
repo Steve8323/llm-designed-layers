@@ -1,0 +1,82 @@
+[
+  {
+    "proposal": {
+      "name": "Previous-key current-value attention",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          3
+        ],
+        [
+          "exp",
+          5,
+          -1
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          4
+        ],
+        [
+          "lin",
+          8,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Induction-head mechanism described by Olsson et al. (2022), with explicit shifted keys.",
+      "rationale": "Directly aligns a preceding key token with its following value, matching associative-pair structure."
+    },
+    "seed": 404,
+    "budget": 1000000,
+    "layers": 4,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 994424,
+    "width": 164,
+    "score": 0.22536998528758162,
+    "metrics": {
+      "lm_loss": 2.118206173181534,
+      "lm_accuracy": 0.38299560546875,
+      "recall_loss": 0.001434949466784019,
+      "recall_accuracy": 1.0,
+      "copy_loss": 0.3787722419947386,
+      "copy_accuracy": 0.90234375,
+      "count_loss": 1.0601228401064873,
+      "count_accuracy": 0.55780029296875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 18.012559468,
+    "train_tokens": 4915200,
+    "device": "NVIDIA L40S"
+  }
+]

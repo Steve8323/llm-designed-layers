@@ -1,0 +1,96 @@
+[
+  {
+    "learning_rate": 0.001,
+    "proposal": {
+      "program": [
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "sigmoid",
+          0,
+          -1
+        ],
+        [
+          "square",
+          1,
+          -1
+        ],
+        [
+          "decay",
+          1,
+          -1
+        ],
+        [
+          "square",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          6,
+          -1
+        ],
+        [
+          "sigmoid",
+          5,
+          -1
+        ],
+        [
+          "relu",
+          7,
+          -1
+        ],
+        [
+          "square",
+          5,
+          -1
+        ],
+        [
+          "square",
+          2,
+          -1
+        ]
+      ],
+      "heads": 1,
+      "name": "random_0617"
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9975408,
+    "width": 628,
+    "score": 0.5175837106518665,
+    "metrics": {
+      "lm_loss": 2.3950178623199463,
+      "lm_accuracy": 0.29425048828125,
+      "recall_loss": 2.559854418039322,
+      "recall_accuracy": 0.1494140625,
+      "copy_loss": 1.7864237427711487,
+      "copy_accuracy": 0.34375,
+      "count_loss": 0.19639994390308857,
+      "count_accuracy": 0.930908203125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 27.68127642899998,
+    "train_tokens": 4915200,
+    "device": "NVIDIA A100-SXM4-40GB"
+  }
+]

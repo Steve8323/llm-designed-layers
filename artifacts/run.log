@@ -1,0 +1,238 @@
+✓ Initialized. View run at 
+https://modal.com/apps/st-hou2020/main/ap-7GN5O3qojSLZvMfzASS66q
+✓ Created objects.
+├── 🔨 Created mount cloud.py
+├── 🔨 Created mount .
+└── 🔨 Created function batch_eval.
+{"launch": "astra_zero_000", "count": 24, "cap": 0.5625216, "estimated_cost": 0.10430087999999998, "cumulative_upper_before": 1.25}
+{"launch": "astra_zero_001", "count": 24, "cap": 0.5625216, "estimated_cost": 0.10430087999999998, "cumulative_upper_before": 1.8125216}
+{"launch": "random_batch000", "count": 24, "cap": 0.5625216, "estimated_cost": 0.10430087999999998, "cumulative_upper_before": 2.3750432}
+{"launch": "rl_batch000", "count": 24, "cap": 0.5625216, "estimated_cost": 0.10430087999999998, "cumulative_upper_before": 2.9375647999999996}
+{'name': 'random_0000', 'score': 0.8330201283436858, 'seconds': 6.288724113, 'status': 'ok'}
+{'name': 'Softmax attention', 'score': 0.5562357780258113, 'seconds': 7.494015485, 'status': 'ok'}
+{'name': 'Query-modulated prefix state', 'score': 0.6657257863496625, 'seconds': 7.314418226000001, 'status': 'ok'}
+{'name': 'rl_0000', 'score': 0.8838202159579516, 'seconds': 6.75012962, 'status': 'ok'}
+{'name': 'random_0001', 'score': 0.6850667913447297, 'seconds': 4.437087161000001, 'status': 'ok'}
+{'name': 'rl_0001', 'score': 0.832171888411799, 'seconds': 4.092272595000001, 'status': 'ok'}{'name': 'Tied similarity attention', 'score': 0.5683740757039489, 'seconds': 4.668604032000001, 'status': 'ok'}
+
+{'name': 'Learned recurrent high-pass', 'score': 0.745232489806911, 'seconds': 5.023362734000001, 'status': 'ok'}
+{'name': 'rl_0002', 'score': 0.6160258999688697, 'seconds': 4.397637499000002, 'status': 'ok'}
+{'name': 'Raw dot-product memory', 'score': 0.5995594976480343, 'seconds': 4.537632532999998, 'status': 'ok'}
+{'name': 'random_0002', 'score': 1.1007523357543605, 'seconds': 5.901149892000001, 'status': 'ok'}
+{'name': 'Cascaded exponential filter', 'score': 0.6923361405952544, 'seconds': 5.526558611999999, 'status': 'ok'}
+{'name': 'rl_0003', 'score': 0.818593363676059, 'seconds': 3.981925695000001, 'status': 'ok'}
+{'name': 'Signed normalized attention', 'score': 0.6491347731929757, 'seconds': 4.910455427000002, 'status': 'ok'}
+{'name': 'random_0003', 'score': 0.8321904544764055, 'seconds': 4.214873354000002, 'status': 'ok'}
+{'name': 'Prefix variance features', 'score': 0.6652341712549422, 'seconds': 4.775370005999999, 'status': 'ok'}
+{'name': 'rl_0004', 'score': 0.8317295624699246, 'seconds': 4.368271084, 'status': 'ok'}
+{'name': 'random_0004', 'score': 0.8774729301921966, 'seconds': 4.295679967000002, 'status': 'ok'}
+{'name': 'ReLU sparse attention', 'score': 0.5908774694671779, 'seconds': 5.048984858000001, 'status': 'ok'}
+{'name': 'Adjacent bilinear features', 'score': 0.8060343252223445, 'seconds': 4.7554904140000005, 'status': 'ok'}
+{'name': 'rl_0005', 'score': 0.8316720530838133, 'seconds': 4.092677025, 'status': 'ok'}
+{'name': 'random_0005', 'score': 0.8090291639237465, 'seconds': 4.889838979, 'status': 'ok'}
+{'name': 'Squared similarity attention', 'score': 0.6536658281126073, 'seconds': 5.0401102070000015, 'status': 'ok'}
+{'name': 'Diagonal associative prefix memory', 'score': 0.6383200419033481, 'seconds': 5.401814169000001, 'status': 'ok'}
+{'name': 'rl_0006', 'score': 0.8327013585003116, 'seconds': 4.681385152999997, 'status': 'ok'}
+{'name': 'random_0006', 'score': 0.8327735562796981, 'seconds': 4.108794913000004, 'status': 'ok'}
+{'name': 'Sigmoid accumulation attention', 'score': 0.5336180574518067, 'seconds': 4.714486206000004, 'status': 'ok'}
+{'name': 'rl_0007', 'score': 0.7270742309996586, 'seconds': 4.5480596439999985, 'status': 'ok'}
+{'name': 'Previous-marker write gate', 'score': 0.6903621022308197, 'seconds': 5.320176539000002, 'status': 'ok'}
+{'name': 'random_0007', 'score': 0.8319402465916893, 'seconds': 3.8227548240000004, 'status': 'ok'}
+{'name': 'Hard associative lookup', 'score': 1.1129004324127538, 'seconds': 4.793279171999998, 'status': 'ok'}
+{'name': 'random_0008', 'score': 0.8195280625112091, 'seconds': 4.072817929000003, 'status': 'ok'}
+{'name': 'Token-only gated control', 'score': 0.8325669056885417, 'seconds': 4.776621771000002, 'status': 'ok'}
+{'name': 'rl_0008', 'score': 0.7318631980893192, 'seconds': 5.37614172, 'status': 'ok'}
+{'name': 'Normalized query-key attention', 'score': 0.5387350895096749, 'seconds': 5.440372107000002, 'status': 'ok'}
+{'name': 'random_0009', 'score': 0.8318317255389949, 'seconds': 4.5023731149999975, 'status': 'ok'}
+{'name': 'rl_0009', 'score': 0.8136979420127433, 'seconds': 4.492987140000004, 'status': 'ok'}
+{'name': 'Attention plus local convolution', 'score': 0.556941801741579, 'seconds': 8.375135453999995, 'status': 'ok'}
+{'name': 'random_0010', 'score': 0.832902613135797, 'seconds': 4.927129600999997, 'status': 'ok'}
+{'name': 'rl_0010', 'score': 0.8726601838138253, 'seconds': 4.892164770000001, 'status': 'ok'}
+{'name': 'Differential retrieval', 'score': 0.5615574318170014, 'seconds': 6.599987994999999, 'status': 'ok'}
+{'name': 'random_0011', 'score': 0.8328981012784409, 'seconds': 4.442766769000002, 'status': 'ok'}
+{'name': 'rl_0011', 'score': 0.653964144113059, 'seconds': 4.995990726999999, 'status': 'ok'}
+{'name': 'Soft-minus-hard context', 'score': 1.0381956404268722, 'seconds': 6.017196802999997, 'status': 'ok'}
+{'name': 'Attention plus prefix statistics', 'score': 0.5724574517216978, 'seconds': 7.956343776999994, 'status': 'ok'}
+{'name': 'random_0012', 'score': 0.705039663286296, 'seconds': 4.857346437000004, 'status': 'ok'}
+{'name': 'rl_0012', 'score': 0.7330355876968775, 'seconds': 5.491219334999997, 'status': 'ok'}
+{'name': 'Mixed polynomial attention', 'score': 0.5795010307473023, 'seconds': 5.128439614000001, 'status': 'ok'}
+{'name': 'random_0013', 'score': 0.8319210947111784, 'seconds': 3.7517168919999975, 'status': 'ok'}
+{'name': 'Gated attention-recurrence blend', 'score': 0.6205987990736248, 'seconds': 7.747385792000003, 'status': 'ok'}
+{'name': 'random_0014', 'score': 0.6924267620161145, 'seconds': 4.127161035, 'status': 'ok'}{'name': 'rl_0013', 'score': 0.6645290155141155, 'seconds': 6.3313610059999945, 'status': 'ok'}
+
+{'name': 'Agreement-filtered attention', 'score': 0.7225378284944768, 'seconds': 5.88386826, 'status': 'ok'}
+{'name': 'random_0015', 'score': 0.8323576001152128, 'seconds': 4.094464415999994, 'status': 'ok'}
+{'name': 'rl_0014', 'score': 0.8749533574847672, 'seconds': 5.041891215000007, 'status': 'ok'}
+{'name': 'Gated attention readout', 'score': 0.5743126137967958, 'seconds': 8.133542626999997, 'status': 'ok'}
+{'name': 'Repeated attention diffusion', 'score': 0.6086477488502284, 'seconds': 5.793911541, 'status': 'ok'}
+{'name': 'random_0016', 'score': 0.8322044280667882, 'seconds': 3.7566631690000065, 'status': 'ok'}
+{'name': 'rl_0015', 'score': 0.7447930848828723, 'seconds': 5.364960704999987, 'status': 'ok'}
+{'name': 'random_0017', 'score': 0.8318244619592249, 'seconds': 3.7401441749999975, 'status': 'ok'}
+{'name': 'Previous-key current-value attention', 'score': 0.3845872880260387, 'seconds': 5.572100569999989, 'status': 'ok'}
+{'name': 'Feature-selected queries', 'score': 0.5617863810337336, 'seconds': 8.119678535000006, 'status': 'ok'}
+{'name': 'rl_0016', 'score': 0.8308276988849446, 'seconds': 4.8167827170000095, 'status': 'ok'}
+{'name': 'random_0018', 'score': 0.7662544478570537, 'seconds': 4.125604513000013, 'status': 'ok'}
+{'name': 'Current-key previous-value attention', 'score': 0.6675671535351011, 'seconds': 5.588338613000005, 'status': 'ok'}
+{'name': 'rl_0017', 'score': 0.8322044280667882, 'seconds': 4.148334052999999, 'status': 'ok'}
+{'name': 'One-step linear mixer', 'score': 0.8067254912494152, 'seconds': 3.1197032239999913, 'status': 'ok'}
+{'name': 'Marker-gated attention values', 'score': 0.6057647203697187, 'seconds': 8.346918699, 'status': 'ok'}
+{'name': 'random_0019', 'score': 0.8316756056004453, 'seconds': 6.508370595000002, 'status': 'ok'}
+{'name': 'rl_0018', 'score': 0.8326799009773875, 'seconds': 4.088883800000005, 'status': 'ok'}
+{'name': 'Three-tap causal convolution', 'score': 0.8008614821070426, 'seconds': 3.7981508760000082, 'status': 'ok'}
+{'name': 'random_0020', 'score': 0.8250416247557019, 'seconds': 4.4300633189999985, 'status': 'ok'}
+{'name': 'rl_0019', 'score': 0.7739081648961121, 'seconds': 4.058693482999999, 'status': 'ok'}
+{'name': 'Temporal curvature', 'score': 0.8111413339163422, 'seconds': 3.4041320639999952, 'status': 'ok'}
+{'name': 'Prefix-contextual queries', 'score': 0.5895549269128864, 'seconds': 7.911524804999999, 'status': 'ok'}
+{'name': 'random_0021', 'score': 0.8331378209086832, 'seconds': 4.113498262000007, 'status': 'ok'}
+{'name': 'Gated previous token', 'score': 0.8064738403227691, 'seconds': 3.683423106999996, 'status': 'ok'}
+{'name': 'rl_0020', 'score': 0.7291711348447613, 'seconds': 4.4820540249999965, 'status': 'ok'}
+{'name': 'Prefix averaging mixer', 'score': 0.6824770013456278, 'seconds': 3.335337793000008, 'status': 'ok'}
+{'name': 'random_0022', 'score': 0.8084851962352121, 'seconds': 4.668747266000011, 'status': 'ok'}
+{'name': 'rl_0021', 'score': 0.6977488457639317, 'seconds': 4.381994557999988, 'status': 'ok'}
+{'name': 'Prefix-centered keys', 'score': 0.5880793009887243, 'seconds': 7.853808089000012, 'status': 'ok'}
+{'name': 'Fixed exponential memory', 'score': 0.6911961535940103, 'seconds': 3.259830421999993, 'status': 'ok'}
+{"done": "random_batch000", "seconds": 112.51596403121948, "cumulative_upper": 3.0398241742837335}
+{'name': 'random_0023', 'score': 0.8330889133423441, 'seconds': 4.289533741999989, 'status': 'ok'}
+{'name': 'Gated exponential memory', 'score': 0.6543629571006507, 'seconds': 3.9404383199999984, 'status': 'ok'}
+{'name': 'rl_0022', 'score': 0.8567710291680808, 'seconds': 5.759094654999998, 'status': 'ok'}
+{"done": "astra_zero_000", "seconds": 119.07020115852356, "cumulative_upper": 2.5834024693545814}
+{'name': 'Soft event-frequency memory', 'score': 0.6720341153577682, 'seconds': 3.3825205109999956, 'status': 'ok'}
+{'name': 'Attention over recurrent summaries', 'score': 0.5839081211096377, 'seconds': 7.922246488999988, 'status': 'ok'}
+{'name': 'rl_0023', 'score': 0.8122829520655406, 'seconds': 4.084780662, 'status': 'ok'}
+{"done": "rl_batch000", "seconds": 119.01324510574341, "cumulative_upper": 2.1269473904567433}
+{"launch": "rl_batch001", "count": 24, "cap": 0.5625216, "estimated_cost": 0.10430087999999998, "cumulative_upper_before": 2.1269473904567433}
+{"launch": "random_batch001", "count": 24, "cap": 0.5625216, "estimated_cost": 0.10430087999999998, "cumulative_upper_before": 2.689468990456743}
+{'name': 'rl_0024', 'score': 0.8122829520655406, 'seconds': 3.913525876999998, 'status': 'ok'}
+{'name': 'random_0024', 'score': 0.8528938012296801, 'seconds': 3.943640518999999, 'status': 'ok'}
+{'name': 'random_0025', 'score': 0.6947938559801805, 'seconds': 3.2874256030000026, 'status': 'ok'}
+{'name': 'Bilinear bigram keys', 'score': 0.6089284782810149, 'seconds': 8.344850065000003, 'status': 'ok'}
+{'name': 'rl_0025', 'score': 0.8316494964842611, 'seconds': 4.07271080999999, 'status': 'ok'}
+{'name': 'random_0026', 'score': 0.7731417322742287, 'seconds': 3.2775397229999896, 'status': 'ok'}
+{'name': 'rl_0026', 'score': 0.7229012117123763, 'seconds': 5.420515152000007, 'status': 'ok'}
+{'name': 'random_0027', 'score': 0.6713873450396803, 'seconds': 3.1045320180000147, 'status': 'ok'}
+{'name': 'Hard recall plus event frequency', 'score': 1.2364474212070453, 'seconds': 7.537767187, 'status': 'ok'}
+{'name': 'random_0028', 'score': 0.8122829520655406, 'seconds': 2.8233824030000108, 'status': 'ok'}
+{'name': 'rl_0027', 'score': 0.7574715384153217, 'seconds': 4.900851340999992, 'status': 'ok'}
+{'name': 'random_0029', 'score': 0.8450884223648499, 'seconds': 4.488268180000006, 'status': 'ok'}
+{'name': 'rl_0028', 'score': 0.8308276988849446, 'seconds': 4.3265700649999985, 'status': 'ok'}
+{'name': 'Novelty-gated retrieval', 'score': 0.5965325761205597, 'seconds': 8.277495801000015, 'status': 'ok'}
+{'name': 'random_0030', 'score': 0.807704094030656, 'seconds': 3.275891996000013, 'status': 'ok'}
+{'name': 'random_0031', 'score': 0.7252919452292491, 'seconds': 3.1344473579999885, 'status': 'ok'}
+{'name': 'rl_0029', 'score': 0.8166415352586459, 'seconds': 4.841684892000018, 'status': 'ok'}
+{'name': 'random_0032', 'score': 0.6401189132506501, 'seconds': 3.212355009000021, 'status': 'ok'}
+{'name': 'rl_0030', 'score': 0.8123859804223231, 'seconds': 4.155524821, 'status': 'ok'}
+{'name': 'Adaptive two-hop retrieval', 'score': 0.585048585094015, 'seconds': 10.141489977999981, 'status': 'ok'}
+{'name': 'random_0033', 'score': 0.7936539337472138, 'seconds': 3.5859411589999866, 'status': 'ok'}
+{'name': 'rl_0031', 'score': 0.8327765283548832, 'seconds': 3.717622081000002, 'status': 'ok'}
+{'name': 'random_0034', 'score': 0.6842390495950428, 'seconds': 3.0114810329999955, 'status': 'ok'}
+{'name': 'random_0035', 'score': 0.6882543822893151, 'seconds': 2.843432831000001, 'status': 'ok'}
+{'name': 'rl_0032', 'score': 0.8281104374948063, 'seconds': 5.884883722000012, 'status': 'ok'}
+{'name': 'Recurrently accumulated retrieval', 'score': 0.6127509431812604, 'seconds': 7.967903366000002, 'status': 'ok'}
+{'name': 'random_0036', 'score': 0.8323844965894704, 'seconds': 2.813234603000012, 'status': 'ok'}
+{'name': 'rl_0033', 'score': 0.8315860321988637, 'seconds': 3.9545257219999996, 'status': 'ok'}
+{'name': 'random_0037', 'score': 0.6757804752477778, 'seconds': 2.9426857689999792, 'status': 'ok'}
+{'name': 'random_0038', 'score': 0.8071327327305138, 'seconds': 3.1471070559999816, 'status': 'ok'}
+{'name': 'rl_0034', 'score': 0.805175099898634, 'seconds': 4.2780495359999975, 'status': 'ok'}
+{'name': 'Dual-context attention scores', 'score': 0.5845140038960973, 'seconds': 8.75824200400001, 'status': 'ok'}
+{'name': 'random_0039', 'score': 0.8325686577617973, 'seconds': 2.993329593999988, 'status': 'ok'}
+{'name': 'rl_0035', 'score': 0.8109039521752599, 'seconds': 5.050144988, 'status': 'ok'}
+{'name': 'random_0040', 'score': 0.7485632939295446, 'seconds': 3.0996272990000193, 'status': 'ok'}
+{'name': 'random_0041', 'score': 0.8316494964842611, 'seconds': 3.3345523959999923, 'status': 'ok'}
+{'name': 'Prefix-conditioned retrieved features', 'score': 0.6030507817381396, 'seconds': 8.368147451999988, 'status': 'ok'}
+{"done": "astra_zero_001", "seconds": 178.93163418769836, "cumulative_upper": 2.830645290825367}
+{'name': 'rl_0036', 'score': 0.8323563451793072, 'seconds': 4.041599422000019, 'status': 'ok'}
+{'name': 'random_0042', 'score': 0.8322135431472839, 'seconds': 2.952281782, 'status': 'ok'}
+{'name': 'rl_0037', 'score': 0.8316720530838133, 'seconds': 4.07506970999998, 'status': 'ok'}
+{'name': 'random_0043', 'score': 0.7228479293373559, 'seconds': 3.4141121819999967, 'status': 'ok'}
+{'name': 'rl_0038', 'score': 0.8327765283548832, 'seconds': 3.78249810600002, 'status': 'ok'}
+{'name': 'random_0044', 'score': 0.6933932776416742, 'seconds': 2.9068571469999824, 'status': 'ok'}
+{'name': 'random_0045', 'score': 0.8332747782178062, 'seconds': 2.9735075680000023, 'status': 'ok'}
+{'name': 'random_0046', 'score': 0.8300279956818059, 'seconds': 3.168066769999996, 'status': 'ok'}
+{'name': 'rl_0039', 'score': 0.768319258127168, 'seconds': 8.93496806799999, 'status': 'ok'}
+{"done": "random_batch001", "seconds": 77.00496697425842, "cumulative_upper": 2.3495750412736034}
+{'name': 'random_0047', 'score': 0.727817529267772, 'seconds': 3.12159440100001, 'status': 'ok'}
+{'name': 'rl_0040', 'score': 0.8320537309561985, 'seconds': 7.21217107199999, 'status': 'ok'}
+{'name': 'rl_0041', 'score': 0.7387384275975603, 'seconds': 5.756660226000008, 'status': 'ok'}
+{'name': 'rl_0042', 'score': 0.8072359572550073, 'seconds': 5.108395210999987, 'status': 'ok'}
+{'name': 'rl_0043', 'score': 0.8377363870804653, 'seconds': 6.222631116999992, 'status': 'ok'}
+{'name': 'rl_0044', 'score': 0.6847748346715167, 'seconds': 3.871998714, 'status': 'ok'}
+{'name': 'rl_0045', 'score': 0.8062018900688634, 'seconds': 4.435027585, 'status': 'ok'}
+{'name': 'rl_0046', 'score': 0.8316720530838133, 'seconds': 4.255296453999989, 'status': 'ok'}
+{'name': 'rl_0047', 'score': 0.7973476857566619, 'seconds': 4.342206227999981, 'status': 'ok'}
+{"done": "rl_batch001", "seconds": 116.69644284248352, "cumulative_upper": 1.891762408921585}
+{"launch": "rl_batch002", "count": 24, "cap": 0.5625216, "estimated_cost": 0.10430087999999998, "cumulative_upper_before": 1.891762408921585}
+{"launch": "random_batch002", "count": 24, "cap": 0.5625216, "estimated_cost": 0.10430087999999998, "cumulative_upper_before": 2.4542840089215847}
+{'name': 'rl_0048', 'score': 0.83200798088384, 'seconds': 5.8021646659999995, 'status': 'ok'}
+{'name': 'rl_0049', 'score': 0.8318200145953626, 'seconds': 3.807457541, 'status': 'ok'}
+{'name': 'random_0048', 'score': 0.7254048760246009, 'seconds': 5.462810676, 'status': 'ok'}
+{'name': 'rl_0050', 'score': 0.915988331989308, 'seconds': 4.2921004840000005, 'status': 'ok'}
+{'name': 'random_0049', 'score': 0.7478966246813062, 'seconds': 3.4287914719999986, 'status': 'ok'}
+{'name': 'rl_0051', 'score': 0.6658841434062878, 'seconds': 4.5352919950000015, 'status': 'ok'}
+{'name': 'random_0050', 'score': 0.7206885097986646, 'seconds': 3.2137701320000005, 'status': 'ok'}
+{'name': 'rl_0052', 'score': 0.9190009413355561, 'seconds': 4.412259901999999, 'status': 'ok'}
+{'name': 'random_0051', 'score': 0.8318244619592249, 'seconds': 3.080990116999999, 'status': 'ok'}
+{'name': 'random_0052', 'score': 0.717851204518224, 'seconds': 3.4230457540000003, 'status': 'ok'}
+{'name': 'rl_0053', 'score': 0.8236697567709741, 'seconds': 4.649645412000002, 'status': 'ok'}
+{'name': 'random_0053', 'score': 0.863255162066573, 'seconds': 4.646736397999998, 'status': 'ok'}
+{'name': 'rl_0054', 'score': 0.8253370882626552, 'seconds': 4.4229323009999995, 'status': 'ok'}
+{"launch": "astra_recursive_round0_000", "count": 12, "cap": 0.5625216, "estimated_cost": 0.055080239999999996, "cumulative_upper_before": 3.016805608921585}
+{'name': 'random_0054', 'score': 0.8336883185634927, 'seconds': 3.444498867, 'status': 'ok'}
+{'name': 'rl_0055', 'score': 0.675593127021952, 'seconds': 4.362231695999995, 'status': 'ok'}
+{'name': 'random_0055', 'score': 0.8093298164697439, 'seconds': 3.517633379000003, 'status': 'ok'}
+{'name': 'rl_0056', 'score': 0.8324539157741537, 'seconds': 4.929278344000004, 'status': 'ok'}
+{'name': 'random_0056', 'score': 0.8316720530838133, 'seconds': 3.549434605000002, 'status': 'ok'}
+{'name': 'random_0057', 'score': 0.7001901959247366, 'seconds': 3.243485286000002, 'status': 'ok'}
+{'name': 'rl_0057', 'score': 0.688578307581372, 'seconds': 4.631646273000001, 'status': 'ok'}
+{'name': 'random_0058', 'score': 0.8323563451793072, 'seconds': 3.289364413999998, 'status': 'ok'}
+{'name': 'rl_0058', 'score': 0.6850427917032477, 'seconds': 4.405692817000002, 'status': 'ok'}
+{'name': 'random_0059', 'score': 0.6714270515341982, 'seconds': 3.3926135520000003, 'status': 'ok'}
+Stopping app - user stopped from CLI.
+{'name': 'rl_0059', 'score': 0.8327465388801389, 'seconds': 4.146298638999994, 'status': 'ok'}
+{'name': 'random_0060', 'score': 0.8163788855040314, 'seconds': 3.281752293000004, 'status': 'ok'}
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Traceback (most recent call last):
+  File "run_experiment.py", line 166, in <module>
+    try:main()
+        ^^^^^^
+  File "run_experiment.py", line 141, in main
+    conditions=fs.result();conditions.update(fa.result())
+               ^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "run_experiment.py", line 117, in run_searches
+    rr,rs=fa.result(),fb.result()
+          ^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "run_experiment.py", line 35, in remote_eval
+    result=batch_eval.remote(proposals,config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_object.py", line 45, in wrapped
+    return await method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_functions.py", line 1765, in remote
+    return await self._call_function(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_functions.py", line 1703, in _call_function
+    return await invocation.run_function()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_functions.py", line 475, in run_function
+    return await _process_result(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_utils/function_utils.py", line 550, in _process_result
+    raise RemoteError(result.exception)
+modal.exception.RemoteError

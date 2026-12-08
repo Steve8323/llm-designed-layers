@@ -1,0 +1,71 @@
+✓ Initialized. View run at 
+https://modal.com/apps/st-hou2020/main/ap-tIb8h8SVdu75bousVDr9Wu
+✓ Created objects.
+├── 🔨 Created mount cloud.py
+├── 🔨 Created mount .
+└── 🔨 Created function batch_eval.
+{"launch": "posthoc_qkvo_proxy", "count": 1, "cap": 0.56369352, "estimated_cost": 0.00996132, "cumulative_upper_before": 17.934476267659825}
+{'name': 'standard_softmax_1h', 'score': 0.5822548505432791, 'seconds': 7.889404848, 'status': 'ok'}
+{"done": "posthoc_qkvo_proxy", "seconds": 12.041046142578125, "cumulative_upper": 17.97786135905753}
+{"launch": "posthoc_qkvo_seed101", "count": 2, "cap": 0.56369352, "estimated_cost": 0.014063039999999999, "cumulative_upper_before": 17.97786135905753}
+{'name': 'standard_softmax_1h', 'score': 0.5901853978439614, 'seconds': 5.862023606000001, 'status': 'ok'}
+{"done": "posthoc_qkvo_seed101", "seconds": 11.868312120437622, "cumulative_upper": 18.02114523522762}
+{"launch": "posthoc_qkvo_seed202", "count": 2, "cap": 0.56369352, "estimated_cost": 0.014063039999999999, "cumulative_upper_before": 18.02114523522762}
+{'name': 'standard_softmax_4h', 'score': 0.5714391182608789, 'seconds': 5.935274817, 'status': 'ok'}
+{'name': 'standard_softmax_1h', 'score': 0.5919372991169753, 'seconds': 5.837562729000002, 'status': 'ok'}
+{'name': 'standard_softmax_4h', 'score': 0.5706126583193865, 'seconds': 6.005267665000002, 'status': 'ok'}
+{"done": "posthoc_qkvo_seed202", "seconds": 11.914322137832642, "cumulative_upper": 18.064456071427507}
+{"launch": "posthoc_qkvo_seed303", "count": 2, "cap": 0.56369352, "estimated_cost": 0.014063039999999999, "cumulative_upper_before": 18.064456071427507}
+{'name': 'standard_softmax_1h', 'score': 0.5983584474004325, 'seconds': 5.852772118000004, 'status': 'ok'}
+{'name': 'standard_softmax_4h', 'score': 0.553093994929006, 'seconds': 5.984036089, 'status': 'ok'}
+{"done": "posthoc_qkvo_seed303", "seconds": 11.890198230743408, "cumulative_upper": 18.107752771982792}
+{"launch": "posthoc_qkvo_scale1000000", "count": 2, "cap": 0.56369352, "estimated_cost": 0.07617479999999999, "cumulative_upper_before": 18.107752771982792}
+{'name': 'standard_softmax_1h', 'score': 0.39330645648177054, 'seconds': 19.321537542, 'status': 'ok'}
+{'name': 'standard_softmax_4h', 'score': 0.5121151492467191, 'seconds': 20.099471791, 'status': 'ok'}
+{"done": "posthoc_qkvo_scale1000000", "seconds": 39.525975942611694, "cumulative_upper": 18.167242932846126}
+{"launch": "posthoc_qkvo_scale10000000", "count": 2, "cap": 0.56369352, "estimated_cost": 0.07617479999999999, "cumulative_upper_before": 18.167242932846126}
+{'name': 'standard_softmax_1h', 'score': 0.8515071373625204, 'seconds': 26.93453897699999, 'status': 'ok'}
+{"done": "posthoc_qkvo_scale10000000", "seconds": 54.97225999832153, "cumulative_upper": 18.23578399831474}
+{'name': 'standard_softmax_4h', 'score': 0.775205385692293, 'seconds': 27.982494732000006, 'status': 'ok'}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/st-hou2020/main/ap-tIb8h8SVdu75bousVDr9Wu
+✓ Initialized. View run at 
+https://modal.com/apps/st-hou2020/main/ap-lCt0OZeiHoPUWPClfpOMNM
+✓ Created objects.
+├── 🔨 Created mount cloud.py
+├── 🔨 Created mount .
+└── 🔨 Created function batch_eval.
+{"launch": "supplemental_thirds_1000000_000", "count": 2, "cap": 0.56369352, "estimated_cost": 0.07617479999999999, "cumulative_upper_before": 18.23578399831474}
+{"launch": "supplemental_thirds_1000000_001", "count": 2, "cap": 0.56369352, "estimated_cost": 0.07617479999999999, "cumulative_upper_before": 18.799477518314742}
+{"launch": "supplemental_thirds_1000000_002", "count": 2, "cap": 0.56369352, "estimated_cost": 0.07617479999999999, "cumulative_upper_before": 19.363171038314743}
+{"launch": "supplemental_thirds_1000000_003", "count": 1, "cap": 0.56369352, "estimated_cost": 0.0410172, "cumulative_upper_before": 19.92686455831474}
+{'name': 'random_0037', 'score': 0.5997391570401135, 'seconds': 17.798869555, 'status': 'ok'}
+{'name': 'rl_0013', 'score': 0.6188990515394849, 'seconds': 23.751580071, 'status': 'ok'}
+{'name': 'random_0153', 'score': 0.47584135588480897, 'seconds': 14.456374953999998, 'status': 'ok'}
+{"done": "supplemental_thirds_1000000_001", "seconds": 115.53761601448059, "cumulative_upper": 20.030894499794588}
+{'name': 'Normalized query-key attention', 'score': 0.4739230264631092, 'seconds': 22.730052667, 'status': 'ok'}
+{'name': 'rl_0384', 'score': 0.6657842443275823, 'seconds': 14.630071066, 'status': 'ok'}
+{"done": "supplemental_thirds_1000000_000", "seconds": 120.8641037940979, "cumulative_upper": 19.574352030053777}
+{"done": "supplemental_thirds_1000000_003", "seconds": 121.83541297912598, "cumulative_upper": 19.118378708643025}
+{'name': 'linear_relu', 'score': 0.4607302015416882, 'seconds': 25.905327129, 'status': 'ok'}
+{"done": "supplemental_thirds_1000000_002", "seconds": 140.03369808197021, "cumulative_upper": 18.673068854371135}
+{"launch": "supplemental_thirds_10000000_000", "count": 2, "cap": 0.56369352, "estimated_cost": 0.07617479999999999, "cumulative_upper_before": 18.673068854371135}
+{"launch": "supplemental_thirds_10000000_001", "count": 2, "cap": 0.56369352, "estimated_cost": 0.07617479999999999, "cumulative_upper_before": 19.236762374371136}
+{"launch": "supplemental_thirds_10000000_002", "count": 2, "cap": 0.56369352, "estimated_cost": 0.07617479999999999, "cumulative_upper_before": 19.800455894371137}
+{"launch": "supplemental_thirds_10000000_003", "count": 1, "cap": 0.56369352, "estimated_cost": 0.0410172, "cumulative_upper_before": 20.364149414371138}
+{'name': 'Shifted attention with diagonal side memory', 'score': 0.22199129377659527, 'seconds': 21.636514891999997, 'status': 'ok'}
+{'name': 'random_0037', 'score': 0.5628018492367168, 'seconds': 19.220203057, 'status': 'ok'}
+{"done": "supplemental_thirds_10000000_003", "seconds": 88.20085597038269, "cumulative_upper": 20.45216110793554}
+{'name': 'linear_relu', 'score': 0.4550095528710988, 'seconds': 25.271602641999998, 'status': 'ok'}
+{'name': 'rl_0013', 'score': 0.628403541065201, 'seconds': 29.664953766999997, 'status': 'ok'}
+{"done": "supplemental_thirds_10000000_001", "seconds": 101.03656220436096, "cumulative_upper": 19.98400049192481}
+{'name': 'random_0153', 'score': 0.4181585225830135, 'seconds': 20.755706541000002, 'status': 'ok'}
+{'name': 'Normalized query-key attention', 'score': 0.5199649856267973, 'seconds': 42.234035562, 'status': 'ok'}
+{'name': 'rl_0384', 'score': 0.626366976258262, 'seconds': 21.086890331, 'status': 'ok'}
+{"done": "supplemental_thirds_10000000_000", "seconds": 111.65051007270813, "cumulative_upper": 19.522059224807013}
+{'name': 'Shifted attention with diagonal side memory', 'score': 0.14282057639094184, 'seconds': 41.8413281, 'status': 'ok'}
+{"done": "supplemental_thirds_10000000_002", "seconds": 145.61252284049988, "cumulative_upper": 19.080018338690632}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/st-hou2020/main/ap-lCt0OZeiHoPUWPClfpOMNM

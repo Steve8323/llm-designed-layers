@@ -1,0 +1,19 @@
+{
+  "time": 1794770622.46579,
+  "scope": "Optional final diagnostic and replication only; all BRIEF-required primary stages plus QKVO and all-third supplemental scale checks completed",
+  "error": "Modal ConflictError: workspace is disabled",
+  "source_log": "artifacts/diagnostic_a100.log",
+  "stopped_app": "ap-J8HXqT3iMN2kImcQpcBrKi",
+  "stop_verified": "modal app stop reported already stopped at2026-11-15 14:19:15-05:00",
+  "primary_complete": true,
+  "diagnostic_completed_a100_runs": 13,
+  "diagnostic_planned_a100_runs": 20,
+  "missing": [
+    "2 seed606 diagnostic results",
+    "5 lower-learning-rate runs",
+    "3 recursive-candidate A100 replications"
+  ],
+  "no_automatic_retry": true,
+  "no_local_paid_executor": true,
+  "cause_of_workspace_disable": "not established"
+}

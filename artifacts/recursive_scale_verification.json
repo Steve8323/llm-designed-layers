@@ -1,0 +1,171 @@
+{
+  "posthoc": true,
+  "selection": "Lowest mean of freshproxy seeds among frozenrecursive top3",
+  "proposal": {
+    "name": "Shifted attention with diagonal side memory",
+    "program": [
+      [
+        "lin",
+        0,
+        -1
+      ],
+      [
+        "shift",
+        1,
+        -1
+      ],
+      [
+        "lin",
+        0,
+        -1
+      ],
+      [
+        "score",
+        3,
+        2
+      ],
+      [
+        "exp",
+        4,
+        -1
+      ],
+      [
+        "norm",
+        5,
+        -1
+      ],
+      [
+        "lin",
+        0,
+        -1
+      ],
+      [
+        "apply",
+        6,
+        7
+      ],
+      [
+        "mul",
+        2,
+        7
+      ],
+      [
+        "cummean",
+        9,
+        -1
+      ],
+      [
+        "mul",
+        10,
+        3
+      ],
+      [
+        "add",
+        8,
+        11
+      ]
+    ],
+    "heads": 4,
+    "nearest_design": "Induction-head attention combined with diagonal fast-weight memory, related to Ba et al. (2016).",
+    "rationale": "Keeps precise retrieval while adding a query-dependent prefix association summary. Tests diagonal memory as complementary statistics rather than a replacement for attention."
+  },
+  "seed404": {
+    "proposal": {
+      "name": "Shifted attention with diagonal side memory",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          7
+        ],
+        [
+          "mul",
+          2,
+          7
+        ],
+        [
+          "cummean",
+          9,
+          -1
+        ],
+        [
+          "mul",
+          10,
+          3
+        ],
+        [
+          "add",
+          8,
+          11
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Induction-head attention combined with diagonal fast-weight memory, related to Ba et al. (2016).",
+      "rationale": "Keeps precise retrieval while adding a query-dependent prefix association summary. Tests diagonal memory as complementary statistics rather than a replacement for attention."
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9911528,
+    "width": 476,
+    "score": 0.14282057639094184,
+    "metrics": {
+      "lm_loss": 2.0573785603046417,
+      "lm_accuracy": 0.39874267578125,
+      "recall_loss": 0.00045105035133019555,
+      "recall_accuracy": 1.0,
+      "copy_loss": 0.14408059231936932,
+      "copy_accuracy": 0.951171875,
+      "count_loss": 0.4107099547982216,
+      "count_accuracy": 0.85546875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 41.8413281,
+    "train_tokens": 4915200,
+    "device": "NVIDIA L40S"
+  },
+  "extra_seeds": {},
+  "complete": false,
+  "status": "blocked",
+  "blocker": "Modal workspace disabled before launch; no A100 replication claimed"
+}

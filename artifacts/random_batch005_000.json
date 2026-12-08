@@ -1,0 +1,1118 @@
+[
+  {
+    "proposal": {
+      "program": [
+        [
+          "add",
+          0,
+          0
+        ],
+        [
+          "sub",
+          1,
+          0
+        ],
+        [
+          "lin",
+          2,
+          -1
+        ],
+        [
+          "exp",
+          1,
+          -1
+        ],
+        [
+          "decay",
+          3,
+          -1
+        ],
+        [
+          "mul",
+          0,
+          5
+        ],
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          0,
+          4
+        ],
+        [
+          "sigmoid",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "sub",
+          5,
+          4
+        ]
+      ],
+      "heads": 1,
+      "name": "random_0120"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 99944,
+    "width": 68,
+    "score": 0.7550661809986677,
+    "metrics": {
+      "lm_loss": 2.552215039730072,
+      "lm_accuracy": 0.271728515625,
+      "recall_loss": 2.769746720790863,
+      "recall_accuracy": 0.08203125,
+      "copy_loss": 2.659172475337982,
+      "copy_accuracy": 0.107421875,
+      "count_loss": 1.6689251959323883,
+      "count_accuracy": 0.400390625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 4.635551904000067,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "sub",
+          1,
+          0
+        ],
+        [
+          "sub",
+          1,
+          1
+        ],
+        [
+          "sub",
+          1,
+          3
+        ],
+        [
+          "relu",
+          3,
+          -1
+        ],
+        [
+          "mul",
+          0,
+          3
+        ],
+        [
+          "sigmoid",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          2,
+          -1
+        ],
+        [
+          "shift",
+          2,
+          -1
+        ],
+        [
+          "score",
+          7,
+          7
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "sigmoid",
+          11,
+          -1
+        ]
+      ],
+      "heads": 1,
+      "name": "random_0121"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 99840,
+    "width": 64,
+    "score": 0.8320069677985373,
+    "metrics": {
+      "lm_loss": 2.5955331325531006,
+      "lm_accuracy": 0.23828125,
+      "recall_loss": 2.7811970710754395,
+      "recall_accuracy": 0.072265625,
+      "copy_loss": 2.783803343772888,
+      "copy_accuracy": 0.046875,
+      "count_loss": 2.3644855618476868,
+      "count_accuracy": 0.160400390625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 4.344868338000083,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "decay",
+          1,
+          -1
+        ],
+        [
+          "square",
+          3,
+          -1
+        ],
+        [
+          "score",
+          2,
+          1
+        ],
+        [
+          "relu",
+          0,
+          -1
+        ],
+        [
+          "hardmax",
+          5,
+          -1
+        ],
+        [
+          "score",
+          0,
+          0
+        ],
+        [
+          "score",
+          4,
+          2
+        ],
+        [
+          "score",
+          6,
+          3
+        ],
+        [
+          "sub",
+          9,
+          8
+        ],
+        [
+          "shift",
+          0,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "name": "random_0122"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98176,
+    "width": 72,
+    "score": 0.8122829520655406,
+    "metrics": {
+      "lm_loss": 2.3114561438560486,
+      "lm_accuracy": 0.338134765625,
+      "recall_loss": 2.781293034553528,
+      "recall_accuracy": 0.076171875,
+      "copy_loss": 2.783212184906006,
+      "copy_accuracy": 0.044921875,
+      "count_loss": 2.2882729172706604,
+      "count_accuracy": 0.184326171875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 3.819685657999912,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "square",
+          0,
+          -1
+        ],
+        [
+          "sigmoid",
+          2,
+          -1
+        ],
+        [
+          "shift",
+          3,
+          -1
+        ],
+        [
+          "exp",
+          1,
+          -1
+        ],
+        [
+          "relu",
+          3,
+          -1
+        ],
+        [
+          "cummean",
+          2,
+          -1
+        ],
+        [
+          "relu",
+          4,
+          -1
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "sigmoid",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "decay",
+          7,
+          -1
+        ]
+      ],
+      "heads": 1,
+      "name": "random_0123"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98176,
+    "width": 72,
+    "score": 0.7402495800316556,
+    "metrics": {
+      "lm_loss": 2.6946981549263,
+      "lm_accuracy": 0.2333984375,
+      "recall_loss": 2.7768354415893555,
+      "recall_accuracy": 0.0625,
+      "copy_loss": 2.4645824432373047,
+      "copy_accuracy": 0.203125,
+      "count_loss": 1.6208635866641998,
+      "count_accuracy": 0.390380859375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 4.255144315000052,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "square",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          0,
+          0
+        ],
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          2,
+          -1
+        ],
+        [
+          "decay",
+          4,
+          -1
+        ],
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "sigmoid",
+          6,
+          -1
+        ],
+        [
+          "shift",
+          2,
+          -1
+        ],
+        [
+          "exp",
+          5,
+          -1
+        ],
+        [
+          "exp",
+          8,
+          -1
+        ],
+        [
+          "sub",
+          7,
+          10
+        ],
+        [
+          "decay",
+          9,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "name": "random_0124"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98176,
+    "width": 72,
+    "score": 0.8424202808321355,
+    "metrics": {
+      "lm_loss": 3.2773351669311523,
+      "lm_accuracy": 0.156982421875,
+      "recall_loss": 2.7699418663978577,
+      "recall_accuracy": 0.087890625,
+      "copy_loss": 2.6964693665504456,
+      "copy_accuracy": 0.126953125,
+      "count_loss": 2.237661063671112,
+      "count_accuracy": 0.2060546875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 4.503520848999983,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "mul",
+          0,
+          0
+        ],
+        [
+          "score",
+          1,
+          1
+        ],
+        [
+          "sub",
+          1,
+          1
+        ],
+        [
+          "sub",
+          1,
+          0
+        ],
+        [
+          "relu",
+          2,
+          -1
+        ],
+        [
+          "hardmax",
+          2,
+          -1
+        ],
+        [
+          "square",
+          1,
+          -1
+        ],
+        [
+          "square",
+          2,
+          -1
+        ],
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "sub",
+          9,
+          0
+        ],
+        [
+          "square",
+          1,
+          -1
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ]
+      ],
+      "heads": 1,
+      "name": "random_0125"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98176,
+    "width": 72,
+    "score": 0.8843831904166354,
+    "metrics": {
+      "lm_loss": 3.0666545033454895,
+      "lm_accuracy": 0.19580078125,
+      "recall_loss": 2.822065830230713,
+      "recall_accuracy": 0.07421875,
+      "copy_loss": 2.8189401626586914,
+      "copy_accuracy": 0.07421875,
+      "count_loss": 2.6337901949882507,
+      "count_accuracy": 0.113037109375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 3.8979661970000734,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "decay",
+          1,
+          -1
+        ],
+        [
+          "mul",
+          0,
+          1
+        ],
+        [
+          "add",
+          2,
+          2
+        ],
+        [
+          "relu",
+          1,
+          -1
+        ],
+        [
+          "relu",
+          2,
+          -1
+        ],
+        [
+          "cummean",
+          5,
+          -1
+        ],
+        [
+          "sub",
+          0,
+          4
+        ],
+        [
+          "score",
+          3,
+          6
+        ],
+        [
+          "decay",
+          0,
+          -1
+        ],
+        [
+          "relu",
+          7,
+          -1
+        ],
+        [
+          "sub",
+          8,
+          3
+        ]
+      ],
+      "heads": 4,
+      "name": "random_0126"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98176,
+    "width": 72,
+    "score": 0.6792690412058309,
+    "metrics": {
+      "lm_loss": 2.5533342361450195,
+      "lm_accuracy": 0.287353515625,
+      "recall_loss": 2.7459882497787476,
+      "recall_accuracy": 0.1015625,
+      "copy_loss": 1.956514298915863,
+      "copy_accuracy": 0.296875,
+      "count_loss": 1.5541650652885437,
+      "count_accuracy": 0.4052734375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 4.438623763999999,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "sub",
+          1,
+          0
+        ],
+        [
+          "add",
+          2,
+          2
+        ],
+        [
+          "shift",
+          3,
+          -1
+        ],
+        [
+          "mul",
+          4,
+          1
+        ],
+        [
+          "norm",
+          4,
+          -1
+        ],
+        [
+          "add",
+          4,
+          2
+        ],
+        [
+          "shift",
+          2,
+          -1
+        ],
+        [
+          "exp",
+          3,
+          -1
+        ],
+        [
+          "add",
+          0,
+          5
+        ],
+        [
+          "square",
+          7,
+          -1
+        ],
+        [
+          "sub",
+          3,
+          10
+        ]
+      ],
+      "heads": 4,
+      "name": "random_0127"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98176,
+    "width": 72,
+    "score": 0.6837764377620531,
+    "metrics": {
+      "lm_loss": 2.383519768714905,
+      "lm_accuracy": 0.330078125,
+      "recall_loss": 2.777050793170929,
+      "recall_accuracy": 0.080078125,
+      "copy_loss": 2.721511125564575,
+      "copy_accuracy": 0.087890625,
+      "count_loss": 0.8930015563964844,
+      "count_accuracy": 0.690673828125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 4.529051801999913,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "decay",
+          0,
+          -1
+        ],
+        [
+          "square",
+          1,
+          -1
+        ],
+        [
+          "sigmoid",
+          1,
+          -1
+        ],
+        [
+          "exp",
+          3,
+          -1
+        ],
+        [
+          "cummean",
+          1,
+          -1
+        ],
+        [
+          "sub",
+          3,
+          1
+        ],
+        [
+          "shift",
+          5,
+          -1
+        ],
+        [
+          "shift",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          2,
+          -1
+        ],
+        [
+          "square",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ]
+      ],
+      "heads": 1,
+      "name": "random_0128"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 99944,
+    "width": 68,
+    "score": 0.6719122790857764,
+    "metrics": {
+      "lm_loss": 2.453875243663788,
+      "lm_accuracy": 0.2939453125,
+      "recall_loss": 2.767072379589081,
+      "recall_accuracy": 0.076171875,
+      "copy_loss": 1.9195519983768463,
+      "copy_accuracy": 0.328125,
+      "count_loss": 1.5381836295127869,
+      "count_accuracy": 0.444580078125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 4.210067804000005,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "mul",
+          0,
+          0
+        ],
+        [
+          "decay",
+          0,
+          -1
+        ],
+        [
+          "sub",
+          1,
+          2
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "norm",
+          3,
+          -1
+        ],
+        [
+          "mul",
+          1,
+          2
+        ],
+        [
+          "score",
+          0,
+          2
+        ],
+        [
+          "shift",
+          2,
+          -1
+        ],
+        [
+          "decay",
+          6,
+          -1
+        ],
+        [
+          "add",
+          6,
+          7
+        ],
+        [
+          "add",
+          6,
+          7
+        ]
+      ],
+      "heads": 1,
+      "name": "random_0129"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98176,
+    "width": 72,
+    "score": 0.7680467919253096,
+    "metrics": {
+      "lm_loss": 2.6055867075920105,
+      "lm_accuracy": 0.253662109375,
+      "recall_loss": 2.7754951119422913,
+      "recall_accuracy": 0.080078125,
+      "copy_loss": 2.770213305950165,
+      "copy_accuracy": 0.064453125,
+      "count_loss": 1.6694097220897675,
+      "count_accuracy": 0.412109375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 4.233382946000006,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "sigmoid",
+          0,
+          -1
+        ],
+        [
+          "square",
+          1,
+          -1
+        ],
+        [
+          "score",
+          1,
+          1
+        ],
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "relu",
+          2,
+          -1
+        ],
+        [
+          "hardmax",
+          3,
+          -1
+        ],
+        [
+          "shift",
+          5,
+          -1
+        ],
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "sub",
+          1,
+          5
+        ],
+        [
+          "hardmax",
+          3,
+          -1
+        ],
+        [
+          "cummean",
+          5,
+          -1
+        ],
+        [
+          "sigmoid",
+          9,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "name": "random_0130"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98176,
+    "width": 72,
+    "score": 0.8318265042532038,
+    "metrics": {
+      "lm_loss": 2.5816073417663574,
+      "lm_accuracy": 0.25,
+      "recall_loss": 2.7842870354652405,
+      "recall_accuracy": 0.07421875,
+      "copy_loss": 2.7876132130622864,
+      "copy_accuracy": 0.046875,
+      "count_loss": 2.362547218799591,
+      "count_accuracy": 0.15869140625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 3.9485606660000485,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "decay",
+          0,
+          -1
+        ],
+        [
+          "sigmoid",
+          1,
+          -1
+        ],
+        [
+          "norm",
+          2,
+          -1
+        ],
+        [
+          "decay",
+          1,
+          -1
+        ],
+        [
+          "score",
+          0,
+          1
+        ],
+        [
+          "relu",
+          0,
+          -1
+        ],
+        [
+          "decay",
+          0,
+          -1
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "relu",
+          1,
+          -1
+        ],
+        [
+          "relu",
+          1,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "name": "random_0131"
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98176,
+    "width": 72,
+    "score": 0.7001901959247366,
+    "metrics": {
+      "lm_loss": 2.57428115606308,
+      "lm_accuracy": 0.2509765625,
+      "recall_loss": 2.78273344039917,
+      "recall_accuracy": 0.06640625,
+      "copy_loss": 2.7659894227981567,
+      "copy_accuracy": 0.072265625,
+      "count_loss": 0.929494321346283,
+      "count_accuracy": 0.714111328125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 3.8570916090000082,
+    "train_tokens": 1228800,
+    "device": "NVIDIA L40S"
+  }
+]

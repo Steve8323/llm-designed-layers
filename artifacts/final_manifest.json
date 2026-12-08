@@ -1,0 +1,31 @@
+{
+  "sha256": {
+    "pilot.py": "d82541e5c8825fd9ec4480b03f21498cfabc329ccbb60cec371e0cdd3577e366",
+    "test_engine.py": "19d70296de29866825ad4ed732106e28eeafa36ce2c80a85bb31b433de2c62ce",
+    "test_protocol.py": "dc051cc7ea5a8ea8938b972ee703eb9ce686a3b29697a70d7ecad2cd45e02cf8",
+    "harness.py": "a733c5099081b02dcbafa2c3ef2aea03d32c234d54196e6bfcbddf9b2f04de40",
+    "add_controls.py": "247113042f6e92d91b14a25977809015bb5aebeb3e0b9e8b150e298898bcaca5",
+    "cloud_diag.py": "2ef761332cb05fc530c3b6837ab6ab69bf5bb299e9784f86d86cd298f8d1deeb",
+    "cloud.py": "3c0594197e44cd5085bacb68626a0312901bc555f7c1bd529e7b5391665f9a3e",
+    "fallback_runtime.py": "ef34f12f397017fc53bb3bf8d19fc099991411210be9b16e453cf3d9c8a14fcf",
+    "audit_results.py": "cf5a86312d9c5ea3d5a792bf85743bbdef335a20f14100d14410e9ca8be76dba",
+    "audit_controller_replay.py": "385ac25ca430af299353c159ac42260ecf653ff244ecc328928875454d2f47dc",
+    "engine.py": "21993ba28429b71aa55893d0b297fbae95e222bb2d96e88ec927589b7cef7773",
+    "verify_recursive_scale.py": "d0d93876b4f0935a17669ff392a0d8bfcb561e2306e05a8016cbb2b2147064ff",
+    "original_primnas.py": "47b4fd0968f9d1f25d14895c027bfabc1507f48b63d45f5311699d6154f94df0",
+    "report_results.py": "871f6645bfd0ca85ac88f816fa9d690156de0dbbc2f0f709a2d112b6f802993a",
+    "run_experiment.py": "9b5cda4edf084827b35eed1be02bd2330eadcff48c6a4f23360191e5505b8d35",
+    "plot_results.py": "ab3ec6305dd804f2101f1fba42a18bf58c6de2f27c7fa776cad171f9c5ad8571",
+    "diagnose_scale.py": "c8d1077bac109b5d19fec80f4b8c1fb3d4d6dda2c47eda8bdb881047302c8913",
+    "plot_diagnostics.py": "c58a70d48e88ab2e231059b9112333297da220c6db814868cefe1dec240ef64c",
+    "BRIEF.md": "a6c19190d79fe4955ab1eff26426f02f61a64bfdd1904f85378e1ed93902a783",
+    "README.md": "82d12d2383acec2686dd34890340f76cb3ee1726e35dc1204774f85beaf84923",
+    "SOURCES.md": "8399081b20584562d89085fc91ca57976ebb010630b1e2b1af989e9bad40f0a3",
+    "proposals/spec.txt": "9e7c5a7081b8950a710d598e97380a5b654fccc8fe2913766323d2b7476e97b9",
+    "proposals/recursive_0.events.jsonl": "31af9d1be0f37a2e2c8ae34baa220fea0a6588d08d81cdb4ba3595570ec64892",
+    "proposals/recursive_1.events.jsonl": "6ae3e85dccb3d8084be533abec3f84540c12c529997efe3ce9727e3d441c334f",
+    "proposals/recursive_3.events.jsonl": "6bb50f4948cc0e9d6b85920a36a678faa43f7b51b662d9411b37f20e2725b662",
+    "proposals/zero.events.jsonl": "8da965bc3b5077634c240871c2579deff1a9ade807bd1ea4b3b162621cb0666f",
+    "proposals/recursive_2.events.jsonl": "7f98b4579128f0e1c80c81e9aa98081151842fa099606c5e9b996ff5ec67ce68"
+  }
+}

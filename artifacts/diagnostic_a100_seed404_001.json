@@ -1,0 +1,98 @@
+[
+  {
+    "learning_rate": 0.001,
+    "proposal": {
+      "name": "Nonlinear contextual keys",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "relu",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          6,
+          5
+        ],
+        [
+          "exp",
+          7,
+          -1
+        ],
+        [
+          "norm",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Primer (So et al., 2021), loosely related through temporal attention projections; here keys use a nonlinear full-matrix two-tap convolution.",
+      "rationale": "Adds nonlinear adjacent-token features to the best measured architecture, allowing marker-token interactions beyond additive key evidence."
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9879496,
+    "width": 420,
+    "score": 0.33631574719890706,
+    "metrics": {
+      "lm_loss": 2.3215897977352142,
+      "lm_accuracy": 0.3238525390625,
+      "recall_loss": 0.007684543670620769,
+      "recall_accuracy": 0.9990234375,
+      "copy_loss": 1.0823359191417694,
+      "copy_accuracy": 0.716796875,
+      "count_loss": 1.4790456295013428,
+      "count_accuracy": 0.373291015625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 55.381014377,
+    "train_tokens": 4915200,
+    "device": "NVIDIA A100-SXM4-40GB"
+  }
+]

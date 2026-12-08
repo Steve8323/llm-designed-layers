@@ -1,0 +1,47 @@
+✓ Initialized. View run at 
+https://modal.com/apps/st-hou2020/main/ap-KV0sbxJCyDv1Kn6dQ5af4H
+✓ Created objects.
+├── 🔨 Created mount cloud.py
+├── 🔨 Created mount .
+└── 🔨 Created function batch_eval.
+{"launch": "diagnostic_seed505_001", "count": 1, "cap": 0.56369352, "estimated_cost": 0.0410172, "cumulative_upper_before": 19.080018338690632}
+{"launch": "diagnostic_seed505_002", "count": 1, "cap": 0.56369352, "estimated_cost": 0.0410172, "cumulative_upper_before": 19.643711858690633}
+{"launch": "diagnostic_seed505_000", "count": 1, "cap": 0.56369352, "estimated_cost": 0.0410172, "cumulative_upper_before": 20.20740537869063}
+{"launch": "diagnostic_seed505_003", "count": 1, "cap": 0.56369352, "estimated_cost": 0.0410172, "cumulative_upper_before": 20.77109889869063}
+Stopping app - user stopped from CLI.
+Traceback (most recent call last):
+  File "diagnose_scale.py", line 22, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "diagnose_scale.py", line 17, in main
+    d['extra_seeds'][str(seed)]=evaluate_many(props,{**config,'seed':seed},f'diagnostic_seed{seed}',chunk=1)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "run_experiment.py", line 55, in evaluate_many
+    result=[r for f in futures for r in f.result()]
+                                        ^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/anaconda3/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "run_experiment.py", line 35, in remote_eval
+    result=batch_eval.remote(proposals,config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_object.py", line 45, in wrapped
+    return await method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_functions.py", line 1765, in remote
+    return await self._call_function(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_functions.py", line 1703, in _call_function
+    return await invocation.run_function()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_functions.py", line 475, in run_function
+    return await _process_result(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/modal/_utils/function_utils.py", line 550, in _process_result
+    raise RemoteError(result.exception)
+modal.exception.RemoteError

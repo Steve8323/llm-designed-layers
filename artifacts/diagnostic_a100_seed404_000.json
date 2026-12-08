@@ -1,0 +1,83 @@
+[
+  {
+    "learning_rate": 0.001,
+    "proposal": {
+      "name": "Previous-key current-value attention",
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          3
+        ],
+        [
+          "exp",
+          5,
+          -1
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          4
+        ],
+        [
+          "lin",
+          8,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Induction-head mechanism described by Olsson et al. (2022), with explicit shifted keys.",
+      "rationale": "Directly aligns a preceding key token with its following value, matching associative-pair structure."
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9833968,
+    "width": 444,
+    "score": 0.6099647684982769,
+    "metrics": {
+      "lm_loss": 2.6628459095954895,
+      "lm_accuracy": 0.24090576171875,
+      "recall_loss": 0.05368406348861754,
+      "recall_accuracy": 0.990234375,
+      "copy_loss": 2.8129961490631104,
+      "copy_accuracy": 0.064453125,
+      "count_loss": 2.5666225850582123,
+      "count_accuracy": 0.12408447265625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 52.16892787700001,
+    "train_tokens": 4915200,
+    "device": "NVIDIA A100-SXM4-40GB"
+  }
+]

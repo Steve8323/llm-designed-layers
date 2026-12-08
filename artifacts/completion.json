@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "time": 1794768742.435027,
+  "conditions": [
+    "rl_48",
+    "rl_960",
+    "random_48",
+    "random_960",
+    "astra_zero",
+    "astra_recursive",
+    "hand"
+  ]
+}

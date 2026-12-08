@@ -1,0 +1,77 @@
+[
+  {
+    "proposal": {
+      "name": "Sigmoid accumulation attention",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "sigmoid",
+          4,
+          -1
+        ],
+        [
+          "apply",
+          5,
+          3
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "nearest_design": "Sigmoid Attention (Ramapuram et al., 2024), with output normalization and no explicit length bias.",
+      "rationale": "Independent pair gates allow several relevant positions to contribute without softmax competition."
+    },
+    "seed": 404,
+    "budget": 1000000,
+    "layers": 4,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 994424,
+    "width": 164,
+    "score": 0.4526589057557325,
+    "metrics": {
+      "lm_loss": 2.392420917749405,
+      "lm_accuracy": 0.309814453125,
+      "recall_loss": 2.582248955965042,
+      "recall_accuracy": 0.15625,
+      "copy_loss": 0.4613793157041073,
+      "copy_accuracy": 0.8291015625,
+      "count_loss": 0.7803091779351234,
+      "count_accuracy": 0.72808837890625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 23.205569251999997,
+    "train_tokens": 4915200,
+    "device": "NVIDIA L40S"
+  }
+]

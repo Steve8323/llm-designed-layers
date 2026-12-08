@@ -1,0 +1,152 @@
+[
+  {
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 1,
+      "name": "standard_softmax_1h",
+      "nearest_design": "Vaswani et al. Transformer Q/K/V/output projections",
+      "rationale": "Posthoc conventional softmax control; fixed parameter cap"
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9833968,
+    "width": 444,
+    "score": 0.8515071373625204,
+    "metrics": {
+      "lm_loss": 2.533444821834564,
+      "lm_accuracy": 0.2589111328125,
+      "recall_loss": 2.7711973190307617,
+      "recall_accuracy": 0.0703125,
+      "copy_loss": 2.7565972208976746,
+      "copy_accuracy": 0.1025390625,
+      "count_loss": 2.6489993929862976,
+      "count_accuracy": 0.10736083984375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 26.93453897699999,
+    "train_tokens": 4915200,
+    "device": "NVIDIA L40S"
+  },
+  {
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4,
+      "name": "standard_softmax_4h",
+      "nearest_design": "Vaswani et al. Transformer Q/K/V/output projections",
+      "rationale": "Posthoc conventional softmax control; fixed parameter cap"
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9833968,
+    "width": 444,
+    "score": 0.775205385692293,
+    "metrics": {
+      "lm_loss": 2.6196659207344055,
+      "lm_accuracy": 0.2435302734375,
+      "recall_loss": 2.8066003620624542,
+      "recall_accuracy": 0.056640625,
+      "copy_loss": 1.9029206186532974,
+      "copy_accuracy": 0.462890625,
+      "count_loss": 2.577948898077011,
+      "count_accuracy": 0.13079833984375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 27.982494732000006,
+    "train_tokens": 4915200,
+    "device": "NVIDIA L40S"
+  }
+]

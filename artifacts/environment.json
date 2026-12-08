@@ -1,0 +1,16 @@
+{
+  "local_controller": {
+    "python": "3.12.7",
+    "modal": "1.5.1",
+    "torch": "2.6.0",
+    "numpy": "2.5.3"
+  },
+  "cloud": {
+    "python_requested": "3.11",
+    "torch_installed": "2.6.0",
+    "numpy_installed": "2.4.6",
+    "image_id": "im-Nh1zeodgV5AmLIpVYg7p5p",
+    "source": "artifacts/image_build.log",
+    "gpu_observed": "NVIDIA L40S"
+  }
+}

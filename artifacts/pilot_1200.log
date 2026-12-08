@@ -1,0 +1,16 @@
+✓ Initialized. View run at 
+https://modal.com/apps/st-hou2020/main/ap-bHxD4degYN6qkorzM2Yiug
+✓ Created objects.
+├── 🔨 Created mount cloud.py
+├── 🔨 Created mount .
+└── 🔨 Created function batch_eval.
+{'name': 'softmax_1h', 'score': 0.562045384218704, 'seconds': 7.871739544, 'status': 'ok'}
+{'name': 'softmax_4h', 'score': 0.5491817094021186, 'seconds': 5.888719931999999, 'status': 'ok'}
+{'name': 'linear_relu', 'score': 0.5623689615146156, 'seconds': 5.464465347000001, 'status': 'ok'}
+{'name': 'polynomial_squared', 'score': 0.6309474735027877, 'seconds': 5.629931987999999, 'status': 'ok'}
+{'name': 'gated_decay', 'score': 0.6293511815948285, 'seconds': 4.317690998, 'status': 'ok'}
+Stopping app - local entrypoint completed.
+{'name': 'mlp_only', 'score': 0.8323583606009971, 'seconds': 3.629899479999999, 'status': 'ok'}
+✓ App completed. View run at 
+https://modal.com/apps/st-hou2020/main/ap-bHxD4degYN6qkorzM2Yiug
+[('softmax_1h', 7.871739544, 0.562045384218704), ('softmax_4h', 5.888719931999999, 0.5491817094021186), ('linear_relu', 5.464465347000001, 0.5623689615146156), ('polynomial_squared', 5.629931987999999, 0.6309474735027877), ('gated_decay', 4.317690998, 0.6293511815948285), ('mlp_only', 3.629899479999999, 0.8323583606009971)]

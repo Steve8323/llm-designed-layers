@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "checks": {
+    "assertions": 55542,
+    "astra_zero_unique_architectures": 48,
+    "records": 2204,
+    "astra_recursive_unique_architectures": 48,
+    "rl_48_unique_architectures": 46,
+    "rl_960_unique_architectures": 736,
+    "random_48_unique_architectures": 48,
+    "random_960_unique_architectures": 852,
+    "hand_unique_architectures": 6,
+    "proposer_calls": 5,
+    "legacy_960_second_caps": 9
+  },
+  "errors": [],
+  "missing": [],
+  "warnings": [
+    "Included extra legacy scaledown allowance $0.01054728 for 9 calls capped at960 rather than962 seconds; corrected total bound $17.94502355.",
+    "3 historical cloud calls were canceled for repair; each remains charged at its full reserved cap in the ledger.",
+    "Repair receipt exists at artifacts/repair_note.json; review it for interruption reason, source changes, and resume provenance."
+  ],
+  "current_source_sha256": {
+    "engine.py": "21993ba28429b71aa55893d0b297fbae95e222bb2d96e88ec927589b7cef7773",
+    "harness.py": "399967ce286386a0500f101250a77bf8df508ce2bd7e12d61cbda8ec8fe6b2bb",
+    "cloud.py": "3c0594197e44cd5085bacb68626a0312901bc555f7c1bd529e7b5391665f9a3e",
+    "run_experiment.py": "90e1e71a11b95f3a46235d24d2ac049a5d520244ccf394ac28a85f986392d8fd",
+    "input.txt": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed"
+  },
+  "limitations": [
+    "Checks recorded fields and source logic, not actual optimizer update traces.",
+    "Ledger is a conservative reservation estimate, not provider billing.",
+    "JSON events establish no observed tools; they do not independently authenticate model routing.",
+    "Current source hashes are not a historical cloud image attestation."
+  ]
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "proposal": {
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ]
+      ],
+      "heads": 4,
+      "name": "softmax_4h"
+    },
+    "seed": 404,
+    "budget": 10000000,
+    "layers": 6,
+    "steps": 2400,
+    "batch": 16,
+    "seq": 128,
+    "split": "test",
+    "params": 9911528,
+    "width": 476,
+    "score": 0.7618973265164806,
+    "metrics": {
+      "lm_loss": 2.541957199573517,
+      "lm_accuracy": 0.2606201171875,
+      "recall_loss": 2.795681267976761,
+      "recall_accuracy": 0.0556640625,
+      "copy_loss": 1.8507615625858307,
+      "copy_accuracy": 0.494140625,
+      "count_loss": 2.5322903096675873,
+      "count_accuracy": 0.1424560546875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 37.995786947,
+    "train_tokens": 4915200,
+    "device": "NVIDIA L40S"
+  }
+]

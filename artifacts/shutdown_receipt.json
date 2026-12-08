@@ -1,0 +1,79 @@
+{
+  "time": 1794770656.2284632,
+  "owned_apps": [
+    {
+      "app_id": "ap-J8HXqT3iMN2kImcQpcBrKi",
+      "description": "astra-arch-diagnostic-a100",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-15 14:08:33-05:00",
+      "stopped_at": "2026-11-15 14:19:15-05:00"
+    },
+    {
+      "app_id": "ap-KV0sbxJCyDv1Kn6dQ5af4H",
+      "description": "astra-arch-experiment",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-15 14:01:19-05:00",
+      "stopped_at": "2026-11-15 14:08:10-05:00"
+    },
+    {
+      "app_id": "ap-lCt0OZeiHoPUWPClfpOMNM",
+      "description": "astra-arch-experiment",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-15 13:56:04-05:00",
+      "stopped_at": "2026-11-15 14:00:51-05:00"
+    },
+    {
+      "app_id": "ap-tIb8h8SVdu75bousVDr9Wu",
+      "description": "astra-arch-experiment",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-15 13:53:38-05:00",
+      "stopped_at": "2026-11-15 13:56:04-05:00"
+    },
+    {
+      "app_id": "ap-0wXIxuQexvnzWwtpzH1m7d",
+      "description": "astra-arch-experiment",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-15 12:47:38-05:00",
+      "stopped_at": "2026-11-15 13:52:22-05:00"
+    },
+    {
+      "app_id": "ap-7GN5O3qojSLZvMfzASS66q",
+      "description": "astra-arch-experiment",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-15 12:42:04-05:00",
+      "stopped_at": "2026-11-15 12:47:05-05:00"
+    },
+    {
+      "app_id": "ap-bHxD4degYN6qkorzM2Yiug",
+      "description": "astra-arch-experiment",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-15 12:41:10-05:00",
+      "stopped_at": "2026-11-15 12:41:54-05:00"
+    },
+    {
+      "app_id": "ap-FfwndPcmX3baFuVVJAMo3j",
+      "description": "astra-arch-experiment",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-15 12:40:28-05:00",
+      "stopped_at": "2026-11-15 12:40:43-05:00"
+    },
+    {
+      "app_id": "ap-GzyVaoE27cBUPW3G7ElHIT",
+      "description": "astra-arch-experiment",
+      "state": "stopped",
+      "tasks": "0",
+      "created_at": "2026-11-15 12:35:31-05:00",
+      "stopped_at": "2026-11-15 12:40:37-05:00"
+    }
+  ],
+  "all_task_owned_apps_stopped": true,
+  "no_automatic_retry": true
+}
